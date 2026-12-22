@@ -1,0 +1,81 @@
+@import "tailwindcss";
+@import "./css/components.css";
+@import "./css/animations.css";
+
+@theme {
+  --color-blush: #F6E5EA;
+  --color-dusty-rose: #E8B7C4;
+  --color-rose: #D58FA1;
+  --color-ivory: #FFF9F5;
+  --color-terracotta: #BD765F;
+  --color-burgundy: #874B45;
+  --color-text: #514744;
+  --color-muted: #8B7B76;
+  --color-border: #E9DDD6;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 90px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-ivory);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    color: var(--color-burgundy);
+    line-height: 1.2;
+  }
+
+  :where(a:any-link, button, summary, [tabindex]):focus-visible {
+    outline: 3px solid var(--color-burgundy);
+    outline-offset: 3px;
+  }
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 60;
+  padding: 10px 18px;
+  border-radius: 9999px;
+  background-color: var(--color-burgundy);
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 10px 25px -10px rgb(135 75 69 / 0.45);
+}
