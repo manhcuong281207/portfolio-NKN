@@ -1,7 +1,17 @@
 /**
- * Phần tổng kết trải nghiệm, bài học và cảm nhận cá nhân.
+ * Dữ liệu phần Reflection (#reflection) — tổng kết trải nghiệm, bài học và cảm nhận cá nhân.
  * Nội dung [Mẫu] cần được viết lại bằng trải nghiệm thật của bạn khi hoàn thiện học phần.
  */
+export const reflectionSection = {
+  eyebrow: "Reflection",
+  learningsTitle: "Điều mình học được",
+  challengesTitle: "Khó khăn & cách vượt qua",
+  conclusionBadge: "Tổng kết hành trình",
+  conclusionFooter: "Tiếp tục ghi chép và cập nhật cùng các học phần tiếp theo.",
+  image: "",
+  imageAlt: "",
+};
+
 export const reflection = {
   title: "What I Have Learned",
   introduction:

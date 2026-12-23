@@ -1,4 +1,4 @@
-import { personalInfo } from "../data/personal.js";
+import { aboutSection, personalInfo, profileImages } from "../data/personal.js";
 import {
   clearElement,
   createIcon,
@@ -20,8 +20,9 @@ export function renderAbout() {
   clearElement(about);
 
   const heading = createSectionHeading({
-    eyebrow: "About Me",
-    title: "Đôi nét về bản thân",
+    eyebrow: aboutSection.eyebrow,
+    title: aboutSection.title,
+    subtitle: aboutSection.subtitle,
     headingId: "about-heading",
   });
   heading.classList.remove("mb-10", "md:mb-12");
@@ -32,11 +33,11 @@ export function renderAbout() {
       el(
         "span",
         { className: "journal-badge bg-ivory" },
-        isSafeUrl(personalInfo.schoolLogo)
+        isSafeUrl(profileImages.schoolLogo)
           ? el("img", {
               className: "w-4 h-4 object-contain shrink-0",
               attrs: {
-                src: personalInfo.schoolLogo,
+                src: profileImages.schoolLogo,
                 alt: "",
                 width: "16",
                 height: "16",
@@ -61,18 +62,18 @@ export function renderAbout() {
     );
   }
 
-  if (personalInfo.contact?.address) {
+  if (personalInfo.location) {
     metaChips.push(
       el(
         "span",
         { className: "journal-badge bg-ivory" },
         createIcon("map-pin", "w-3.5 h-3.5"),
-        el("span", { text: personalInfo.contact.address }),
+        el("span", { text: personalInfo.location }),
       ),
     );
   }
 
-  const bioParagraphs = (personalInfo.about || [])
+  const bioParagraphs = (aboutSection.paragraphs || [])
     .filter((text) => typeof text === "string" && text.trim())
     .map((paragraph) =>
       el("p", {
@@ -81,7 +82,7 @@ export function renderAbout() {
       }),
     );
 
-  const interestsList = (personalInfo.interests || []).filter(
+  const interestsList = (aboutSection.interests || []).filter(
     (item) => typeof item === "string" && item.trim(),
   );
 
@@ -98,7 +99,7 @@ export function renderAbout() {
             { className: "flex items-center justify-between gap-3" },
             el("h3", {
               className: "font-display text-xl font-semibold text-burgundy",
-              text: "A few things I love",
+              text: aboutSection.interestsTitle,
             }),
             createIcon("heart", "w-4 h-4 text-rose"),
           ),
@@ -146,7 +147,7 @@ export function renderAbout() {
     interestsCard,
   );
 
-  const secondaryPhoto = isSafeUrl(personalInfo.secondaryImage)
+  const secondaryPhoto = isSafeUrl(profileImages.secondaryImage)
     ? el(
         "figure",
         {
@@ -155,22 +156,22 @@ export function renderAbout() {
         },
         el(
           "div",
-          { className: "aspect-[4/3] overflow-hidden" },
+          { className: "max-h-[420px] overflow-hidden flex items-center justify-center" },
           el("img", {
-            className: "w-full h-full object-cover object-center",
+            className: "w-full h-auto max-h-[420px] object-cover object-center",
             attrs: {
-              src: personalInfo.secondaryImage,
-              alt: personalInfo.secondaryImageAlt || "",
+              src: profileImages.secondaryImage,
+              alt: profileImages.secondaryImageAlt || "",
               loading: "lazy",
               decoding: "async",
             },
           }),
         ),
-        personalInfo.secondaryImageCaption
+        profileImages.secondaryImageCaption
           ? el("figcaption", {
               className:
                 "px-5 py-3 text-xs md:text-sm text-muted bg-ivory border-t border-border",
-              text: personalInfo.secondaryImageCaption,
+              text: profileImages.secondaryImageCaption,
             })
           : null,
       )
@@ -215,7 +216,7 @@ export function renderAbout() {
 
   const mediaColumn = el(
     "div",
-    { className: "editorial-split__media space-y-5" },
+    { className: "editorial-split__media flex flex-col gap-6 md:gap-7" },
     secondaryPhoto,
     quoteCard,
   );

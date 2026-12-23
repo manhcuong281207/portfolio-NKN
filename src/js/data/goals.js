@@ -1,6 +1,20 @@
 /**
- * Ba nhóm mục tiêu học tập và phát triển cá nhân.
+ * Dữ liệu phần My Goals (#goals).
+ * Có thể gắn ảnh minh họa vào goalsSection.image nếu cần.
  */
+export const goalsSection = {
+  eyebrow: "My Goals",
+  title: "Mục tiêu học tập & phát triển",
+  subtitle:
+    "Ba trụ cột định hướng để hoàn thiện kiến thức chuyên môn, bản lĩnh cá nhân và năng lực số.",
+  cardBadge: "Định hướng dài hạn",
+  cardDescription:
+    "Đặt mục tiêu rõ ràng giúp mỗi học phần không chỉ dừng ở điểm số mà trở thành nền tảng cho nghề nghiệp tương lai.",
+  itemPrefix: "Mục tiêu",
+  image: "",
+  imageAlt: "",
+};
+
 export const goals = [
   {
     id: "academic-growth",

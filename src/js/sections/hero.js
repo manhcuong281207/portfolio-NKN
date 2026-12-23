@@ -1,5 +1,5 @@
 import { siteConfig } from "../data/site.js";
-import { personalInfo } from "../data/personal.js";
+import { heroSection, personalInfo, profileImages } from "../data/personal.js";
 import {
   clearElement,
   createIcon,
@@ -18,7 +18,7 @@ export function renderHero() {
   clearElement(hero);
 
   const schoolBadge =
-    personalInfo.university && isSafeUrl(personalInfo.schoolLogo)
+    personalInfo.university && isSafeUrl(profileImages.schoolLogo)
       ? el(
           "div",
           {
@@ -28,7 +28,7 @@ export function renderHero() {
           el("img", {
             className: "w-6 h-6 object-contain shrink-0",
             attrs: {
-              src: personalInfo.schoolLogo,
+              src: profileImages.schoolLogo,
               alt: "",
               width: "24",
               height: "24",
@@ -57,7 +57,7 @@ export function renderHero() {
       "p",
       { className: "section-eyebrow" },
       createIcon("sparkles", "w-3.5 h-3.5"),
-      el("span", { text: personalInfo.heroGreeting }),
+      el("span", { text: heroSection.greeting }),
     ),
     el(
       "div",
@@ -88,55 +88,61 @@ export function renderHero() {
     schoolBadge,
     el("p", {
       className: "max-w-xl text-[15px] md:text-base text-text leading-[1.75]",
-      text: personalInfo.heroDescription,
+      text: heroSection.description,
     }),
     el(
       "div",
       { className: "pt-1 flex flex-wrap items-center gap-3.5" },
-      el(
-        "a",
-        {
-          className: "btn-primary",
-          attrs: { href: "#journey" },
-        },
-        el("span", { text: "Explore My Journey" }),
-        createIcon("arrow-right", "w-4 h-4"),
-      ),
-      el("a", {
-        className: "btn-secondary",
-        text: "About Me",
-        attrs: { href: "#about" },
-      }),
+      heroSection.primaryCtaLabel && isSafeUrl(heroSection.primaryCtaHref)
+        ? el(
+            "a",
+            {
+              className: "btn-primary",
+              attrs: { href: heroSection.primaryCtaHref },
+            },
+            el("span", { text: heroSection.primaryCtaLabel }),
+            createIcon("arrow-right", "w-4 h-4"),
+          )
+        : null,
+      heroSection.secondaryCtaLabel && isSafeUrl(heroSection.secondaryCtaHref)
+        ? el("a", {
+            className: "btn-secondary",
+            text: heroSection.secondaryCtaLabel,
+            attrs: { href: heroSection.secondaryCtaHref },
+          })
+        : null,
     ),
-    el(
-      "div",
-      { className: "pt-3" },
-      el(
-        "a",
-        {
-          className:
-            "inline-flex items-center gap-2 min-h-11 text-xs font-medium uppercase tracking-[0.14em] text-muted hover:text-burgundy transition-colors no-underline",
-          attrs: { href: "#about" },
-        },
-        el("span", { text: "Cuộn xuống để khám phá" }),
-        el(
-          "span",
-          {
-            className: "inline-flex float-gentle",
-            attrs: { "aria-hidden": "true" },
-          },
-          createIcon("arrow-down", "w-4 h-4 text-terracotta"),
-        ),
-      ),
-    ),
+    heroSection.scrollPromptLabel && isSafeUrl(heroSection.scrollPromptHref)
+      ? el(
+          "div",
+          { className: "pt-3" },
+          el(
+            "a",
+            {
+              className:
+                "inline-flex items-center gap-2 min-h-11 text-xs font-medium uppercase tracking-[0.14em] text-muted hover:text-burgundy transition-colors no-underline",
+              attrs: { href: heroSection.scrollPromptHref },
+            },
+            el("span", { text: heroSection.scrollPromptLabel }),
+            el(
+              "span",
+              {
+                className: "inline-flex float-gentle",
+                attrs: { "aria-hidden": "true" },
+              },
+              createIcon("arrow-down", "w-4 h-4 text-terracotta"),
+            ),
+          ),
+        )
+      : null,
   );
 
-  const portraitVisual = isSafeUrl(personalInfo.avatar)
+  const portraitVisual = isSafeUrl(profileImages.avatar)
     ? el("img", {
-        className: "w-full h-full object-cover object-top",
+        className: "w-full h-full object-cover object-center",
         attrs: {
-          src: personalInfo.avatar,
-          alt: personalInfo.avatarAlt || personalInfo.fullName,
+          src: profileImages.avatar,
+          alt: profileImages.avatarAlt || personalInfo.fullName,
           fetchpriority: "high",
           decoding: "async",
         },
@@ -154,7 +160,7 @@ export function renderHero() {
         }),
         el("p", {
           className: "text-sm text-muted",
-          text: "Ảnh chân dung sẽ được cập nhật tại đây.",
+          text: heroSection.avatarFallbackText,
         }),
       );
 
@@ -175,8 +181,7 @@ export function renderHero() {
       el(
         "div",
         {
-          className:
-            "relative editorial-media-frame aspect-[4/5] bg-ivory",
+          className: "relative editorial-media-frame aspect-[4/5] bg-ivory",
         },
         portraitVisual,
         el(

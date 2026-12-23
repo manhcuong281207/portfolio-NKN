@@ -16,6 +16,7 @@ export function renderNavbar() {
 
   const mobilePanelId = "mobile-nav-panel";
   let isMenuOpen = false;
+  const navLabels = siteConfig.navbar || {};
 
   const brandLink = el(
     "a",
@@ -28,11 +29,13 @@ export function renderNavbar() {
       className: "font-display",
       text: siteConfig.wordmark || siteConfig.siteName,
     }),
-    el("span", {
-      className:
-        "hidden sm:inline-block text-[11px] font-medium uppercase tracking-[0.16em] text-terracotta",
-      text: "Legal Journal",
-    }),
+    siteConfig.navSubtitle
+      ? el("span", {
+          className:
+            "hidden sm:inline-block text-[11px] font-medium uppercase tracking-[0.16em] text-terracotta",
+          text: siteConfig.navSubtitle,
+        })
+      : null,
   );
 
   const desktopLinks = navigationItems.map((item) =>
@@ -48,7 +51,7 @@ export function renderNavbar() {
     "nav",
     {
       className: "hidden lg:block",
-      attrs: { "aria-label": "Điều hướng chính" },
+      attrs: { "aria-label": navLabels.primaryNavAriaLabel || "Main navigation" },
     },
     el(
       "ul",
@@ -72,7 +75,7 @@ export function renderNavbar() {
         type: "button",
         "aria-expanded": "false",
         "aria-controls": mobilePanelId,
-        "aria-label": "Mở menu điều hướng",
+        "aria-label": navLabels.openMenuAriaLabel || "Open menu",
       },
     },
     toggleIconSlot,
@@ -98,7 +101,7 @@ export function renderNavbar() {
       "nav",
       {
         className: "journal-container py-4",
-        attrs: { "aria-label": "Điều hướng di động" },
+        attrs: { "aria-label": navLabels.mobileNavAriaLabel || "Mobile navigation" },
       },
       el(
         "ul",
@@ -113,7 +116,9 @@ export function renderNavbar() {
     mobileToggle.setAttribute("aria-expanded", String(nextOpen));
     mobileToggle.setAttribute(
       "aria-label",
-      nextOpen ? "Đóng menu điều hướng" : "Mở menu điều hướng",
+      nextOpen
+        ? navLabels.closeMenuAriaLabel || "Close menu"
+        : navLabels.openMenuAriaLabel || "Open menu",
     );
     mobilePanel.classList.toggle("hidden", !nextOpen);
 

@@ -13,19 +13,21 @@ export function renderFooter() {
   clearElement(footer);
   footer.className = "border-t border-border bg-ivory";
 
+  const footerLabels = siteConfig.footer || {};
+
   const backToTopBtn = el(
     "button",
     {
       className: "btn-secondary text-sm",
       attrs: {
         type: "button",
-        "aria-label": "Quay về đầu trang",
+        "aria-label": footerLabels.backToTopAriaLabel || "Back to top",
       },
       on: {
         click: () => scrollToTop(),
       },
     },
-    el("span", { text: "Về đầu trang" }),
+    el("span", { text: footerLabels.backToTopLabel || "Back to top" }),
     createIcon("arrow-up", "w-4 h-4"),
   );
 

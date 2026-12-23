@@ -1,12 +1,27 @@
 /**
- * Bốn nhóm kỹ năng học tập và phát triển cá nhân.
- * Chỉ liệt kê những kỹ năng đã học hoặc đang rèn luyện thực tế.
+ * Dữ liệu phần My Skills (#skills).
+ * Có thể thêm ảnh minh họa bằng cách import ảnh rồi gắn vào skillsSection.image.
  */
+export const skillsSection = {
+  eyebrow: "My Skills",
+  title: "Kỹ năng học tập & số",
+  subtitle:
+    "Bốn nhóm kỹ năng cốt lõi đang được rèn luyện song song trong quá trình học Luật và thực hành học phần.",
+  badgeSuffix: "nhóm năng lực",
+  noteTitle:
+    "Học tập chủ động, tư duy có dẫn chứng và ứng dụng công cụ số có trách nhiệm.",
+  noteDescription:
+    "Mỗi nhóm kỹ năng tập trung vào trải nghiệm thực tế và tiến bộ từng bước qua bài học.",
+  image: "",
+  imageAlt: "",
+};
+
 export const skillGroups = [
   {
     id: "academic",
     title: "Academic Skills",
-    description: "Kỹ năng phục vụ việc tìm kiếm tài liệu, đọc hiểu và nghiên cứu học thuật.",
+    description:
+      "Kỹ năng phục vụ việc tìm kiếm tài liệu, đọc hiểu và nghiên cứu học thuật.",
     icon: "book-open",
     skills: [
       "Tìm kiếm thông tin học thuật",
@@ -17,7 +32,8 @@ export const skillGroups = [
   {
     id: "thinking",
     title: "Thinking Skills",
-    description: "Khả năng quan sát, phân tích lập luận và tiếp cận vấn đề có hệ thống.",
+    description:
+      "Khả năng quan sát, phân tích lập luận và tiếp cận vấn đề có hệ thống.",
     icon: "brain",
     skills: [
       "Tư duy phản biện",
@@ -28,7 +44,8 @@ export const skillGroups = [
   {
     id: "collaboration",
     title: "Collaboration",
-    description: "Kỹ năng trao đổi, phối hợp nhóm và sắp xếp thời gian học tập hiệu quả.",
+    description:
+      "Kỹ năng trao đổi, phối hợp nhóm và sắp xếp thời gian học tập hiệu quả.",
     icon: "users",
     skills: [
       "Giao tiếp tôn trọng và lắng nghe",
@@ -39,7 +56,8 @@ export const skillGroups = [
   {
     id: "digital",
     title: "Digital Skills",
-    description: "Kỹ năng sử dụng công cụ văn phòng, AI và sáng tạo nội dung trong môi trường số.",
+    description:
+      "Kỹ năng sử dụng công cụ văn phòng, AI và sáng tạo nội dung trong môi trường số.",
     icon: "laptop",
     skills: [
       "Soạn thảo & trình bày văn bản",
