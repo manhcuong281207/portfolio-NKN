@@ -37,6 +37,12 @@
     line-height: 1.7;
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  img {
+    -webkit-user-drag: none;
   }
 
   h1,

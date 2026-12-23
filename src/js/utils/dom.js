@@ -195,6 +195,58 @@ export function createIcon(name, className = "w-5 h-5") {
 }
 
 /**
+ * Tạo dải chuyển uốn cong + họa tiết điểm nhấn ở mép trên giữa các section.
+ */
+export function createSectionSeam({
+  fromColor = "#FFF9F5",
+  variant = 0,
+  ornament = "sparkles",
+} = {}) {
+  const svg = document.createElementNS(SVG_NS, "svg");
+  svg.setAttribute("viewBox", "0 0 1440 52");
+  svg.setAttribute("preserveAspectRatio", "none");
+  svg.setAttribute("class", "section-seam__svg");
+  svg.setAttribute("aria-hidden", "true");
+
+  const fillD =
+    variant % 2 === 0
+      ? "M0,0 L1440,0 L1440,18 C1120,46 860,6 720,26 C580,46 320,10 0,30 Z"
+      : "M0,0 L1440,0 L1440,30 C1120,10 860,46 720,26 C580,6 320,46 0,18 Z";
+
+  const strokeD =
+    variant % 2 === 0
+      ? "M0,30 C320,10 580,46 720,26 C860,6 1120,46 1440,18"
+      : "M0,18 C320,46 580,6 720,26 C860,46 1120,10 1440,30";
+
+  const fillPath = document.createElementNS(SVG_NS, "path");
+  fillPath.setAttribute("d", fillD);
+  fillPath.setAttribute("fill", fromColor);
+
+  const strokePath = document.createElementNS(SVG_NS, "path");
+  strokePath.setAttribute("d", strokeD);
+  strokePath.setAttribute("fill", "none");
+  strokePath.setAttribute("stroke", "#E8B7C4");
+  strokePath.setAttribute("stroke-width", "1.4");
+  strokePath.setAttribute("stroke-opacity", "0.75");
+
+  svg.append(fillPath, strokePath);
+
+  return el(
+    "div",
+    {
+      className: "section-seam",
+      attrs: { "aria-hidden": "true" },
+    },
+    svg,
+    el(
+      "span",
+      { className: "section-seam__ornament" },
+      createIcon(ornament, "w-3.5 h-3.5"),
+    ),
+  );
+}
+
+/**
  * Tạo họa tiết nơ/ribbon trang trí tinh tế (không mang tính trẻ em, ẩn với screen reader).
  */
 export function createRibbonAccent(className = "w-10 h-10") {

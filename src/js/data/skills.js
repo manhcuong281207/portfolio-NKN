@@ -3,15 +3,15 @@
  * Có thể thêm ảnh minh họa bằng cách import ảnh rồi gắn vào skillsSection.image.
  */
 export const skillsSection = {
-  eyebrow: "My Skills",
-  title: "Kỹ năng học tập & số",
+  eyebrow: "Skills",
+  title: "Kỹ năng học tập",
   subtitle:
-    "Bốn nhóm kỹ năng cốt lõi đang được rèn luyện song song trong quá trình học Luật và thực hành học phần.",
+    "Bốn nhóm kỹ năng nền tảng mình đang từng bước hoàn thiện trong môi trường đại học và quá trình thực hiện học phần.",
   badgeSuffix: "nhóm năng lực",
   noteTitle:
-    "Học tập chủ động, tư duy có dẫn chứng và ứng dụng công cụ số có trách nhiệm.",
+    "Chủ động tìm kiếm, tư duy có hệ thống và ứng dụng công nghệ một cách có trách nhiệm.",
   noteDescription:
-    "Mỗi nhóm kỹ năng tập trung vào trải nghiệm thực tế và tiến bộ từng bước qua bài học.",
+    "Mỗi kỹ năng đều được tích lũy qua từng buổi thảo luận trên lớp, bài tập nhóm và quá trình tự nghiên cứu tài liệu.",
   image: "",
   imageAlt: "",
 };
@@ -21,48 +21,48 @@ export const skillGroups = [
     id: "academic",
     title: "Academic Skills",
     description:
-      "Kỹ năng phục vụ việc tìm kiếm tài liệu, đọc hiểu và nghiên cứu học thuật.",
+      "Tìm kiếm, đọc hiểu văn bản quy phạm và chọn lọc tài liệu học thuật đáng tin cậy.",
     icon: "book-open",
     skills: [
-      "Tìm kiếm thông tin học thuật",
-      "Đánh giá độ tin cậy của nguồn tin",
-      "Tổng hợp và trích dẫn tài liệu",
+      "Tra cứu văn bản pháp luật",
+      "Đánh giá độ tin cậy nguồn tin",
+      "Tóm tắt và trích dẫn chuẩn mực",
     ],
   },
   {
     id: "thinking",
     title: "Thinking Skills",
     description:
-      "Khả năng quan sát, phân tích lập luận và tiếp cận vấn đề có hệ thống.",
+      "Quan sát đa chiều, phân tích cấu trúc lập luận và tiếp cận vấn đề mạch lạc.",
     icon: "brain",
     skills: [
       "Tư duy phản biện",
-      "Phân tích tình huống và vấn đề",
-      "Lập luận mạch lạc, có dẫn chứng",
+      "Phân tích tình huống pháp lý",
+      "Sắp xếp luận điểm rõ ràng",
     ],
   },
   {
     id: "collaboration",
     title: "Collaboration",
     description:
-      "Kỹ năng trao đổi, phối hợp nhóm và sắp xếp thời gian học tập hiệu quả.",
+      "Lắng nghe tôn trọng, chia sẻ trách nhiệm trong nhóm và cân bằng lịch học hợp lý.",
     icon: "users",
     skills: [
-      "Giao tiếp tôn trọng và lắng nghe",
-      "Làm việc nhóm trực tiếp & trực tuyến",
-      "Quản lý thời gian và tiến độ",
+      "Giao tiếp tinh tế & lắng nghe",
+      "Phối hợp làm việc nhóm",
+      "Quản lý thời gian học tập",
     ],
   },
   {
     id: "digital",
     title: "Digital Skills",
     description:
-      "Kỹ năng sử dụng công cụ văn phòng, AI và sáng tạo nội dung trong môi trường số.",
+      "Làm chủ công cụ văn phòng, khai thác AI đúng chuẩn mực và biên tập nội dung số.",
     icon: "laptop",
     skills: [
-      "Soạn thảo & trình bày văn bản",
-      "Ứng dụng công cụ AI có trách nhiệm",
-      "Sáng tạo nội dung số & thiết kế cơ bản",
+      "Soạn thảo & trình bày tài liệu",
+      "Sử dụng AI hỗ trợ học tập an toàn",
+      "Thiết kế & sáng tạo nội dung số",
     ],
   },
 ];

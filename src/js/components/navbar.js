@@ -41,7 +41,7 @@ export function renderNavbar() {
   const desktopLinks = navigationItems.map((item) =>
     el("a", {
       className:
-        "site-nav-link relative inline-flex items-center min-h-11 px-1 text-sm font-medium text-text hover:text-burgundy transition-colors no-underline after:content-[''] after:absolute after:left-0 after:right-0 after:bottom-2 after:h-0.5 after:bg-burgundy after:scale-x-0 after:origin-left after:transition-transform after:duration-200",
+        "site-nav-link site-nav-link--desktop relative inline-flex items-center min-h-10 px-3 py-1.5 rounded-full border border-transparent text-sm font-medium text-text hover:text-burgundy hover:bg-blush/55 transition-all duration-200 no-underline",
       text: item.label,
       attrs: { href: item.href },
     }),
@@ -55,7 +55,7 @@ export function renderNavbar() {
     },
     el(
       "ul",
-      { className: "site-nav-links flex items-center gap-6 list-none m-0 p-0" },
+      { className: "site-nav-links flex items-center gap-1.5 xl:gap-2.5 list-none m-0 p-0" },
       desktopLinks.map((link) => el("li", {}, link)),
     ),
   );
@@ -84,7 +84,7 @@ export function renderNavbar() {
   const mobileLinks = navigationItems.map((item) =>
     el("a", {
       className:
-        "site-nav-link flex items-center justify-between min-h-11 px-4 py-2.5 rounded-xl text-sm font-medium text-text hover:bg-blush hover:text-burgundy transition-colors no-underline",
+        "site-nav-link site-nav-link--mobile flex items-center justify-between min-h-11 px-4 py-2.5 rounded-xl border-l-4 border-transparent text-sm font-medium text-text hover:bg-blush/70 hover:text-burgundy transition-colors no-underline",
       text: item.label,
       attrs: { href: item.href },
     }),

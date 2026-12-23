@@ -51,6 +51,32 @@ export function renderAbout() {
     );
   }
 
+  if (personalInfo.className) {
+    metaChips.push(
+      el(
+        "span",
+        { className: "journal-badge bg-ivory" },
+        createIcon("users", "w-3.5 h-3.5"),
+        el("span", {
+          text: `${aboutSection.classLabelPrefix || "Lớp"} ${personalInfo.className}`,
+        }),
+      ),
+    );
+  }
+
+  if (personalInfo.studentId) {
+    metaChips.push(
+      el(
+        "span",
+        { className: "journal-badge bg-ivory" },
+        createIcon("file-text", "w-3.5 h-3.5"),
+        el("span", {
+          text: `${aboutSection.studentIdLabelPrefix || "MSSV"}: ${personalInfo.studentId}`,
+        }),
+      ),
+    );
+  }
+
   if (personalInfo.major) {
     metaChips.push(
       el(

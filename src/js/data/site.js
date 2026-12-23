@@ -10,7 +10,7 @@ export const siteConfig = {
   language: "vi",
   copyrightYear: 2026,
   author: "Nguyễn Khánh Ninh",
-  footerNote: "Cảm ơn bạn đã ghé thăm nhật ký học tập cá nhân của mình.",
+  footerNote: "Cảm ơn bạn đã ghé qua trang nhật ký học tập nhỏ của mình.",
   navbar: {
     primaryNavAriaLabel: "Điều hướng chính",
     mobileNavAriaLabel: "Điều hướng di động",
@@ -21,5 +21,11 @@ export const siteConfig = {
     backToTopLabel: "Về đầu trang",
     backToTopAriaLabel: "Quay về đầu trang",
     floatingBackToTopTitle: "Lên đầu trang",
+  },
+  intro: {
+    enabled: true,
+    eyebrow: "Nguyễn Khánh Ninh · Legal Journal",
+    title: "Welcome to my portfolio",
+    holdMs: 1500,
   },
 };

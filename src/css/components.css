@@ -18,12 +18,15 @@
 }
 
 .section-shell {
-  padding-block: 56px;
+  position: relative;
+  padding-block: 76px 56px;
   scroll-margin-top: 90px;
   overflow-x: clip;
 }
 
 .section-shell--hero {
+  position: relative;
+  overflow: clip;
   display: flex;
   align-items: center;
   min-height: calc(100vh - 72px);
@@ -33,7 +36,7 @@
 
 @media (min-width: 768px) {
   .section-shell {
-    padding-block: 76px;
+    padding-block: 96px 76px;
   }
 
   .section-shell--hero {
@@ -43,12 +46,81 @@
 
 @media (min-width: 1024px) {
   .section-shell {
-    padding-block: 96px;
+    padding-block: 118px 96px;
   }
 
   .section-shell--hero {
     padding-block: 48px 64px;
   }
+}
+
+/* Bề mặt phân tách rõ sắc độ và tạo chiều sâu giữa các section */
+.section-surface--white {
+  background-color: #ffffff;
+  background-image: radial-gradient(
+    ellipse 55% 48% at 86% 42%,
+    rgb(246 229 234 / 0.34) 0%,
+    transparent 68%
+  );
+}
+
+.section-surface--blush {
+  background-color: #f7e7ed;
+  background-image:
+    radial-gradient(
+      ellipse 56% 46% at 14% 44%,
+      rgb(255 249 245 / 0.72) 0%,
+      transparent 68%
+    ),
+    radial-gradient(
+      ellipse 50% 44% at 88% 54%,
+      rgb(232 183 196 / 0.28) 0%,
+      transparent 68%
+    );
+}
+
+.section-surface--ivory {
+  background-color: #fdf4ee;
+  background-image: radial-gradient(
+    ellipse 58% 48% at 18% 50%,
+    rgb(246 229 234 / 0.45) 0%,
+    transparent 68%
+  );
+}
+
+/* Đường chuyển uốn cong + họa tiết chia chương ở mép trên section */
+.section-seam {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  height: 52px;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.section-seam__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.section-seam__ornament {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  border: 1px solid rgb(213 143 161 / 0.65);
+  color: var(--color-burgundy);
+  box-shadow: 0 6px 16px -6px rgb(135 75 69 / 0.35);
 }
 
 .btn-primary,
@@ -74,21 +146,26 @@
 }
 
 .btn-primary {
-  background-color: var(--color-burgundy);
+  background: linear-gradient(180deg, #94554f 0%, var(--color-burgundy) 100%);
   color: #ffffff;
-  border: 1px solid var(--color-burgundy);
-  box-shadow: 0 8px 20px -12px rgb(135 75 69 / 0.6);
+  border: 1px solid #753e39;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    0 10px 24px -10px rgb(135 75 69 / 0.62);
 }
 
 .btn-primary:hover {
-  background-color: #723d38;
-  border-color: #723d38;
+  background: linear-gradient(180deg, #824741 0%, #6f3b36 100%);
+  border-color: #65342f;
 }
 
 .btn-secondary {
   background-color: var(--color-blush);
   color: var(--color-burgundy);
-  border: 1px solid var(--color-terracotta);
+  border: 1px solid rgb(189 118 95 / 0.72);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.65),
+    0 6px 16px -12px rgb(135 75 69 / 0.35);
 }
 
 .btn-secondary:hover {
@@ -123,9 +200,12 @@
 
 .journal-card {
   background-color: #ffffff;
-  border: 1px solid var(--color-border);
-  border-radius: 18px;
-  box-shadow: 0 12px 32px -24px rgb(81 71 68 / 0.35);
+  border: 1px solid rgb(225 206 198 / 0.92);
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 2px 6px -2px rgb(81 71 68 / 0.05),
+    0 18px 38px -24px rgb(135 75 69 / 0.34);
   transition:
     border-color 250ms ease,
     box-shadow 250ms ease,
@@ -133,14 +213,18 @@
 }
 
 .journal-card--blush {
-  background-color: var(--color-blush);
+  background: linear-gradient(155deg, #faeff3 0%, var(--color-blush) 100%);
+  border-color: rgb(232 183 196 / 0.85);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .journal-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 18px 36px -22px rgb(135 75 69 / 0.25);
-    border-color: var(--color-dusty-rose);
+    transform: translateY(-4px);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.95),
+      0 6px 14px -6px rgb(81 71 68 / 0.08),
+      0 24px 46px -22px rgb(135 75 69 / 0.36);
+    border-color: var(--color-rose);
   }
 }
 
@@ -162,7 +246,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  color: var(--color-terracotta);
+  color: #a65c45;
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -280,6 +364,140 @@
   }
 }
 
+/* Bộ thẻ ảnh lật tương tác ở Hero */
+@layer components {
+  .hero-deck {
+    position: relative;
+    touch-action: pan-y;
+    user-select: none;
+    cursor: grab;
+  }
+
+  .hero-deck:active {
+    cursor: grabbing;
+  }
+
+  .hero-deck__card {
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 2px solid #ffffff;
+    background-color: var(--color-ivory);
+    box-shadow: 0 20px 44px -26px rgb(135 75 69 / 0.42);
+    transform-origin: center center;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-deck__card {
+      will-change: transform, opacity;
+      transition:
+        transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 300ms ease,
+        box-shadow 300ms ease;
+    }
+  }
+
+  .hero-deck__card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    pointer-events: none;
+    -webkit-user-drag: none;
+  }
+
+  .hero-deck__card.is-dragging {
+    transition: none;
+  }
+
+  .hero-deck__card[data-rank="0"] {
+    z-index: 30;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+
+  .hero-deck__card[data-rank="1"] {
+    z-index: 20;
+    transform: translate3d(14px, 10px, 0) rotate(3.2deg) scale(0.965);
+    opacity: 0.94;
+  }
+
+  .hero-deck__card[data-rank="2"] {
+    z-index: 10;
+    transform: translate3d(-10px, 16px, 0) rotate(-3deg) scale(0.93);
+    opacity: 0.86;
+  }
+
+  .hero-deck__card.is-flipping-out {
+    z-index: 40;
+    transition:
+      transform 220ms cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 220ms ease;
+  }
+
+  /* Nền chuyển động nhẹ nhàng & tương tác chuột ở Hero */
+  .hero-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .hero-backdrop::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 96px;
+    background: linear-gradient(to bottom, transparent 0%, #fff9f5 100%);
+  }
+
+  .hero-aura-wrap {
+    position: absolute;
+    will-change: transform;
+  }
+
+  .hero-aura {
+    width: 100%;
+    height: 100%;
+    border-radius: 9999px;
+    filter: blur(56px);
+  }
+
+  .hero-aura--blush {
+    background: radial-gradient(circle, rgb(232 183 196 / 0.55) 0%, rgb(246 229 234 / 0.22) 55%, transparent 75%);
+  }
+
+  .hero-aura--rose {
+    background: radial-gradient(circle, rgb(213 143 161 / 0.36) 0%, rgb(246 229 234 / 0.16) 55%, transparent 75%);
+  }
+
+  .hero-aura--terracotta {
+    background: radial-gradient(circle, rgb(189 118 95 / 0.22) 0%, rgb(246 229 234 / 0.12) 55%, transparent 75%);
+  }
+
+  .hero-cursor-glow {
+    position: absolute;
+    top: -210px;
+    left: -210px;
+    width: 420px;
+    height: 420px;
+    border-radius: 9999px;
+    background: radial-gradient(
+      circle,
+      rgb(232 183 196 / 0.42) 0%,
+      rgb(246 229 234 / 0.2) 45%,
+      transparent 72%
+    );
+    filter: blur(18px);
+    will-change: transform, opacity;
+  }
+}
+
 @media (max-width: 767px) {
   .project-card-item {
     display: none;
@@ -290,11 +508,17 @@
   }
 }
 
-.site-nav-link.is-active {
+.site-nav-link--desktop.is-active {
+  background-color: var(--color-blush);
+  border-color: var(--color-terracotta);
   color: var(--color-burgundy);
   font-weight: 600;
+  box-shadow: 0 6px 16px -10px rgb(135 75 69 / 0.45);
 }
 
-.site-nav-link.is-active::after {
-  transform: scaleX(1);
+.site-nav-link--mobile.is-active {
+  background-color: var(--color-blush);
+  border-left-color: var(--color-burgundy);
+  color: var(--color-burgundy);
+  font-weight: 600;
 }

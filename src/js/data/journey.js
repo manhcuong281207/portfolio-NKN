@@ -1,16 +1,15 @@
 /**
  * Dữ liệu phần My Journey (#journey).
- * Các mốc đánh dấu [Mẫu] cần cập nhật theo mốc thời gian thực tế của bạn.
  * Có thể gắn ảnh chung tại journeySection.image hoặc ảnh riêng cho từng mốc.
  */
 export const journeySection = {
-  eyebrow: "My Journey",
+  eyebrow: "Journey",
   title: "Hành trình phát triển",
   subtitle:
-    "Những cột mốc đáng nhớ trên con đường làm quen với ngành Luật và rèn luyện kỹ năng số.",
-  cardBadge: "Ghi chép hành trình",
+    "Những chặng đường nhỏ đánh dấu sự trưởng thành từ những ngày đầu bước vào giảng đường UL-VNU.",
+  cardBadge: "Nhật ký từng chặng",
   cardDescription:
-    "Mỗi giai đoạn là một bước tích lũy từ phương pháp tự học, hợp tác nhóm đến việc giữ gìn chuẩn mực học thuật.",
+    "Đi chậm nhưng chắc: mỗi học kỳ là một cơ hội để mình làm quen với kiến thức mới, rèn tính kỷ luật và hiểu rõ hơn điều bản thân muốn theo đuổi.",
   image: "",
   imageAlt: "",
 };
@@ -18,41 +17,41 @@ export const journeySection = {
 export const journeyItems = [
   {
     id: "journey-01",
-    period: "[Mẫu] Giai đoạn khởi đầu",
-    title: "Bước vào môi trường đại học & làm quen với ngành Luật",
+    period: "Khởi đầu tại UL-VNU · K70A2",
+    title: "Làm quen với giảng đường và nhịp học ngành Luật",
     description:
-      "[Mẫu] Bắt đầu làm quen với phương pháp học đại học, cách đọc văn bản và xây dựng thói quen tự học mỗi ngày.",
+      "Những tuần đầu tiên nhập học lớp K70A2 mang lại vừa hồi hộp vừa háo hức. Mình bắt đầu xây dựng thói quen đọc giáo trình trước giờ lên lớp và hệ thống lại kiến thức bằng sổ tay.",
     image: "",
     imageAlt: "",
     highlights: [
-      "Xây dựng phương pháp ghi chép và hệ thống hóa kiến thức",
-      "Làm quen với tinh thần tự chủ trong học tập",
+      "Làm quen với phương pháp đọc hiểu văn bản và thuật ngữ pháp lý",
+      "Tìm thấy sự đồng điệu cùng các bạn trong tập thể lớp K70A2",
     ],
   },
   {
     id: "journey-02",
-    period: "[Mẫu] Học phần hiện tại",
-    title: "Rèn luyện kỹ năng số và thực hiện chuỗi 6 bài tập học phần",
+    period: "Học phần Công nghệ & Kỹ năng số",
+    title: "Thực hành công cụ số và chuỗi bài tập thành phần",
     description:
-      "[Mẫu] Tiếp cận các công cụ số phục vụ học tập, khai thác thông tin an toàn và trình bày sản phẩm học thuật chỉn chu.",
+      "Mình tiếp cận cách khai thác thông tin khoa học, ứng dụng trí tuệ nhân tạo có kiểm chứng và tự tay tổ chức dữ liệu cho trang portfolio học tập cá nhân.",
     image: "",
     imageAlt: "",
     highlights: [
-      "Thực hành tìm kiếm, đánh giá thông tin và trích dẫn chuẩn mực",
-      "Phối hợp làm việc nhóm và xây dựng Portfolio cá nhân",
+      "Rèn kỹ năng tìm kiếm, đối chiếu nguồn tin và tôn trọng bản quyền",
+      "Phối hợp làm việc nhóm trực tuyến và sáng tạo nội dung số chỉn chu",
     ],
   },
   {
     id: "journey-03",
-    period: "[Mẫu] Chặng đường sắp tới",
-    title: "Mở rộng kiến thức chuyên ngành & trau dồi bản lĩnh nghề nghiệp",
+    period: "Chặng đường phía trước",
+    title: "Tiếp tục trau dồi tư duy pháp lý và bản lĩnh nghề nghiệp",
     description:
-      "[Mẫu] Tiếp tục tích lũy trải nghiệm học thuật, giữ sự điềm tĩnh, cầu thị và tinh thần học hỏi bền bỉ.",
+      "Hướng tới việc tham gia các buổi tọa đàm chuyên ngành, thực hành giải quyết tình huống và giữ vững thái độ học hỏi cầu thị trên suốt hành trình đại học.",
     image: "",
     imageAlt: "",
     highlights: [
-      "Rèn luyện kỹ năng nghiên cứu và lập luận pháp lý",
-      "Duy trì thói quen phản tư sau mỗi học phần",
+      "Nâng cao kỹ năng viết lập luận và trình bày trước đám đông",
+      "Duy trì thói quen chiêm nghiệm lại bài học sau mỗi học phần",
     ],
   },
 ];

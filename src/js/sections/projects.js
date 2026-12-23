@@ -9,7 +9,7 @@ import {
 
 /**
  * Render section Academic Projects (#projects):
- * - Máy tính / Tablet (>= 768px): hiển thị toàn bộ 6 bài tập dạng lưới.
+ * - Máy tính / Tablet (>= 768px): hiển thị toàn bộ các bài tập dạng lưới.
  * - Điện thoại (< 768px): chỉ hiển thị 1 bài tại một thời điểm kèm nút chuyển bài (Next / Trước).
  */
 export function renderProjects() {

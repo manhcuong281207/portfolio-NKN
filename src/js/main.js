@@ -1,3 +1,4 @@
+import { initIntro } from "./components/intro.js";
 import { renderNavbar } from "./components/navbar.js";
 import { renderFooter } from "./components/footer.js";
 import { renderBackToTop } from "./components/back-to-top.js";
@@ -11,10 +12,31 @@ import { renderGoals } from "./sections/goals.js";
 import { renderReflection } from "./sections/reflection.js";
 import { renderContact } from "./sections/contact.js";
 import { observeActiveSection, observeReveals } from "./utils/observer.js";
+import { createSectionSeam } from "./utils/dom.js";
+
+function applySectionSeams() {
+  const seams = [
+    { selector: "#about", fromColor: "#FFF9F5", variant: 0, ornament: "sparkles" },
+    { selector: "#skills", fromColor: "#FFFFFF", variant: 1, ornament: "heart" },
+    { selector: "#journey", fromColor: "#F7E7ED", variant: 0, ornament: "sparkles" },
+    { selector: "#projects", fromColor: "#FFFFFF", variant: 1, ornament: "heart" },
+    { selector: "#goals", fromColor: "#FDF4EE", variant: 0, ornament: "sparkles" },
+    { selector: "#reflection", fromColor: "#F7E7ED", variant: 1, ornament: "heart" },
+    { selector: "#contact", fromColor: "#FFFFFF", variant: 0, ornament: "sparkles" },
+    { selector: "#site-footer", fromColor: "#F7E7ED", variant: 1, ornament: "heart" },
+  ];
+
+  for (const seam of seams) {
+    const target = document.querySelector(seam.selector);
+    if (!target) continue;
+    target.prepend(createSectionSeam(seam));
+  }
+}
 
 function initApp() {
   document.documentElement.classList.add("js-motion");
 
+  initIntro();
   const navLinks = renderNavbar();
   renderScrollProgress();
   renderHero();
@@ -26,6 +48,7 @@ function initApp() {
   renderReflection();
   renderContact();
   renderFooter();
+  applySectionSeams();
   renderBackToTop();
 
   const sections = document.querySelectorAll("main > section[id]");

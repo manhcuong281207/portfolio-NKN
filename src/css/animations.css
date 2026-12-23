@@ -124,6 +124,140 @@
     }
   }
 
+  /* Màn hình chào mừng đầu trang (Intro splash ~0.7s: xuất hiện -> trượt lên -> mờ dần) */
+  @keyframes intro-content-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 16px, 0) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  @keyframes intro-bow-wiggle {
+    0%,
+    100% {
+      transform: rotate(-4deg) translateY(0);
+    }
+    50% {
+      transform: rotate(5deg) translateY(-3px);
+    }
+  }
+
+  @keyframes intro-sparkle-twinkle {
+    0%,
+    100% {
+      opacity: 0.45;
+      transform: scale(0.85);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.15);
+    }
+  }
+
+  .intro-splash__card {
+    animation: intro-content-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    transition:
+      opacity 300ms cubic-bezier(0.4, 0, 0.2, 1),
+      transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .intro-splash__bow {
+    animation: intro-bow-wiggle 0.7s ease-in-out infinite;
+  }
+
+  .intro-splash__sparkle {
+    animation: intro-sparkle-twinkle 0.65s ease-in-out infinite;
+  }
+
+  .intro-splash {
+    transition: opacity 300ms ease-out;
+  }
+
+  .intro-splash.is-leaving {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .intro-splash.is-leaving .intro-splash__card {
+    opacity: 0;
+    transform: translate3d(0, -36px, 0);
+  }
+
+  /* Chuyển động trôi nhẹ của nền pastel ở Hero */
+  @keyframes hero-aura-drift-a {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(26px, -22px, 0) scale(1.06);
+    }
+  }
+
+  @keyframes hero-aura-drift-b {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(-28px, 20px, 0) scale(1.08);
+    }
+  }
+
+  @keyframes hero-aura-drift-c {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(18px, 24px, 0) scale(0.96);
+    }
+  }
+
+  @keyframes hero-motif-float {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+    50% {
+      transform: translate3d(0, -10px, 0) rotate(8deg);
+    }
+  }
+
+  .hero-aura--drift-a {
+    animation: hero-aura-drift-a 11s ease-in-out infinite;
+  }
+
+  .hero-aura--drift-b {
+    animation: hero-aura-drift-b 14s ease-in-out infinite;
+  }
+
+  .hero-aura--drift-c {
+    animation: hero-aura-drift-c 13s ease-in-out infinite;
+  }
+
+  .hero-motif-float {
+    animation: hero-motif-float 6.5s ease-in-out infinite;
+  }
+
+  /* Hiệu ứng xuất hiện cho họa tiết đường chuyển giữa các section */
+  .js-motion section[data-reveal-style] .section-seam__ornament {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.65) rotate(-18deg);
+    transition:
+      opacity 520ms cubic-bezier(0.22, 1, 0.36, 1) 80ms,
+      transform 560ms cubic-bezier(0.22, 1, 0.36, 1) 80ms;
+  }
+
+  .js-motion section[data-reveal-style].is-visible .section-seam__ornament {
+    opacity: 1;
+    transform: translateX(-50%) scale(1) rotate(0deg);
+  }
+
   @keyframes float-gentle {
     0%,
     100% {

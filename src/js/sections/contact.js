@@ -12,7 +12,7 @@ import {
 
 /**
  * Render section Contact (#contact) theo bố cục so le:
- * - Desktop: Thiệp lời mời kết nối bên trái, thông tin liên hệ hợp lệ bên phải.
+ * - Desktop: Thiệp lời mời kèm ảnh cá nhân bên trái, thông tin liên hệ hợp lệ bên phải.
  * - Chỉ hiển thị các kênh có dữ liệu thực; không render link/email trống.
  */
 export function renderContact() {
@@ -150,40 +150,40 @@ export function renderContact() {
   const socialBlock =
     validSocials.length > 0
       ? el(
+        "div",
+        { className: "pt-2 space-y-2.5" },
+        el("p", {
+          className: "text-xs uppercase tracking-[0.14em] text-muted",
+          text: labels.social || "Social",
+        }),
+        el(
           "div",
-          { className: "pt-2 space-y-2.5" },
-          el("p", {
-            className: "text-xs uppercase tracking-[0.14em] text-muted",
-            text: labels.social || "Social",
-          }),
-          el(
-            "div",
-            { className: "flex flex-wrap gap-3" },
-            validSocials.map((link) =>
-              el(
-                "a",
-                {
-                  className: "btn-secondary text-sm",
-                  attrs: {
-                    href: link.url,
-                    target: "_blank",
-                    rel: "noopener noreferrer",
-                  },
+          { className: "flex flex-wrap gap-3" },
+          validSocials.map((link) =>
+            el(
+              "a",
+              {
+                className: "btn-secondary text-sm",
+                attrs: {
+                  href: link.url,
+                  target: "_blank",
+                  rel: "noopener noreferrer",
                 },
-                createIcon(link.icon, "w-4 h-4"),
-                el("span", { text: link.label }),
-              ),
+              },
+              createIcon(link.icon, "w-4 h-4"),
+              el("span", { text: link.label }),
             ),
           ),
-        )
+        ),
+      )
       : null;
 
   const missingContactHint =
     !email && !phone && validSocials.length === 0 && contactSection.emptyHint
       ? el("p", {
-          className: "text-xs sm:text-sm text-muted italic",
-          text: contactSection.emptyHint,
-        })
+        className: "text-xs sm:text-sm text-muted italic",
+        text: contactSection.emptyHint,
+      })
       : null;
 
   const contentColumn = el(
@@ -200,21 +200,55 @@ export function renderContact() {
     missingContactHint,
   );
 
-  const optionalImage = isSafeUrl(contactSection.image)
+  const portraitCard = isSafeUrl(contactSection.image)
     ? el(
         "div",
-        { className: "editorial-media-frame max-h-[380px] bg-white flex items-center justify-center" },
-        el("img", {
-          className: "w-full h-auto max-h-[380px] object-cover object-center",
-          attrs: {
-            src: contactSection.image,
-            alt: contactSection.imageAlt || contactSection.title,
-            loading: "lazy",
-            decoding: "async",
+        { className: "relative w-44 sm:w-48 mx-auto" },
+        el(
+          "div",
+          {
+            className:
+              "editorial-media-frame aspect-[4/5] rounded-[20px] border-2 border-white bg-ivory shadow-md",
           },
-        }),
+          el("img", {
+            className: "w-full h-full object-cover object-center",
+            attrs: {
+              src: contactSection.image,
+              alt: contactSection.imageAlt || personalInfo.fullName,
+              loading: "lazy",
+              decoding: "async",
+            },
+          }),
+        ),
+        el(
+          "div",
+          {
+            className:
+              "absolute -top-3 -right-3 p-1.5 rounded-full bg-ivory border border-dusty-rose shadow-xs rotate-12 pointer-events-none",
+            attrs: { "aria-hidden": "true" },
+          },
+          createRibbonAccent("w-7 h-7"),
+        ),
       )
-    : null;
+    : el(
+        "div",
+        { className: "flex justify-center" },
+        createRibbonAccent("w-11 h-11"),
+      );
+
+  const cardBadges = [
+    personalInfo.major,
+    personalInfo.schoolShortName,
+    personalInfo.className ? `Lớp ${personalInfo.className}` : "",
+  ]
+    .filter(Boolean)
+    .map((label) =>
+      el("span", {
+        className:
+          "inline-flex items-center px-3 py-1 rounded-full bg-white/85 border border-dusty-rose/70 text-xs font-medium text-burgundy whitespace-nowrap",
+        text: label,
+      }),
+    );
 
   const mediaColumn = el(
     "div",
@@ -226,30 +260,33 @@ export function renderContact() {
       "div",
       {
         className:
-          "journal-card journal-card--blush p-7 md:p-9 space-y-5 text-center",
+          "journal-card journal-card--blush p-7 sm:p-8 space-y-5 text-center",
       },
+      portraitCard,
       el(
         "div",
-        { className: "flex justify-center" },
-        createRibbonAccent("w-11 h-11"),
+        { className: "space-y-2" },
+        el("p", {
+          className:
+            "font-display text-[22px] sm:text-[28px] font-semibold text-burgundy whitespace-nowrap",
+          text: personalInfo.fullName,
+        }),
+        el("p", {
+          className: "font-display italic text-base sm:text-lg text-terracotta",
+          text: siteConfig.tagline,
+        }),
       ),
-      optionalImage,
-      el("p", {
-        className: "font-display text-2xl md:text-3xl font-semibold text-burgundy",
-        text: personalInfo.fullName,
-      }),
-      el("p", {
-        className: "font-display italic text-lg text-terracotta",
-        text: siteConfig.tagline,
-      }),
-      el("p", {
-        className: "text-sm text-text max-w-sm mx-auto leading-relaxed",
-        text: `${personalInfo.major} · ${personalInfo.university || siteConfig.siteName}`,
-      }),
+      cardBadges.length > 0
+        ? el(
+            "div",
+            { className: "flex flex-wrap items-center justify-center gap-2" },
+            cardBadges,
+          )
+        : null,
       email
         ? el(
             "div",
-            { className: "pt-2" },
+            { className: "pt-1" },
             el(
               "a",
               {
@@ -271,8 +308,7 @@ export function renderContact() {
       el(
         "div",
         {
-          className:
-            "editorial-split editorial-split--7-5 editorial-split--reversed",
+          className: "editorial-split editorial-split--reversed",
         },
         contentColumn,
         mediaColumn,

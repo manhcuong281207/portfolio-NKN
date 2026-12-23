@@ -11,7 +11,7 @@ export function renderFooter() {
   if (!footer) return;
 
   clearElement(footer);
-  footer.className = "border-t border-border bg-ivory";
+  footer.className = "relative bg-ivory pt-8";
 
   const footerLabels = siteConfig.footer || {};
 
