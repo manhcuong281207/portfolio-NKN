@@ -20,5 +20,6 @@ export const siteConfig = {
   footer: {
     backToTopLabel: "Về đầu trang",
     backToTopAriaLabel: "Quay về đầu trang",
+    floatingBackToTopTitle: "Lên đầu trang",
   },
 };

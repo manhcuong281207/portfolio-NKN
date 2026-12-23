@@ -68,6 +68,7 @@ export function observeActiveSection({ links, sections }) {
   }
 
   const firstId = sectionNodes[0]?.id;
+  const lastId = sectionNodes[sectionNodes.length - 1]?.id;
   if (firstId) setActive(firstId);
 
   const observer = new IntersectionObserver(
@@ -79,11 +80,31 @@ export function observeActiveSection({ links, sections }) {
       }
     },
     {
-      rootMargin: "-45% 0px -45% 0px",
+      rootMargin: "-25% 0px -55% 0px",
       threshold: 0,
     },
   );
 
   sectionNodes.forEach((section) => observer.observe(section));
-  return () => observer.disconnect();
+
+  const syncBoundarySections = () => {
+    if (window.scrollY < 40 && firstId) {
+      setActive(firstId);
+      return;
+    }
+
+    const nearBottom =
+      window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 16;
+    if (nearBottom && lastId) {
+      setActive(lastId);
+    }
+  };
+
+  window.addEventListener("scroll", syncBoundarySections, { passive: true });
+
+  return () => {
+    observer.disconnect();
+    window.removeEventListener("scroll", syncBoundarySections);
+  };
 }

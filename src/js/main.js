@@ -1,5 +1,7 @@
 import { renderNavbar } from "./components/navbar.js";
 import { renderFooter } from "./components/footer.js";
+import { renderBackToTop } from "./components/back-to-top.js";
+import { renderScrollProgress } from "./components/scroll-progress.js";
 import { renderHero } from "./sections/hero.js";
 import { renderAbout } from "./sections/about.js";
 import { renderSkills } from "./sections/skills.js";
@@ -14,6 +16,7 @@ function initApp() {
   document.documentElement.classList.add("js-motion");
 
   const navLinks = renderNavbar();
+  renderScrollProgress();
   renderHero();
   renderAbout();
   renderSkills();
@@ -23,6 +26,7 @@ function initApp() {
   renderReflection();
   renderContact();
   renderFooter();
+  renderBackToTop();
 
   const sections = document.querySelectorAll("main > section[id]");
   observeReveals(document);
