@@ -169,68 +169,70 @@
 }
 
 /* Bố cục 2 cột so le (Editorial Split Layout) */
-.editorial-split {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
-  align-items: center;
-}
-
-.editorial-split__content {
-  min-width: 0;
-}
-
-.editorial-split__media {
-  min-width: 0;
-}
-
-@media (min-width: 1024px) {
+@layer components {
   .editorial-split {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 3rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: center;
   }
 
   .editorial-split__content {
-    grid-column: span 6 / span 6;
-    order: 1;
+    min-width: 0;
   }
 
   .editorial-split__media {
-    grid-column: span 6 / span 6;
-    order: 2;
+    min-width: 0;
   }
 
-  .editorial-split--hero .editorial-split__content {
-    grid-column: span 7 / span 7;
-  }
+  @media (min-width: 1024px) {
+    .editorial-split {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 3rem;
+    }
 
-  .editorial-split--hero .editorial-split__media {
-    grid-column: span 5 / span 5;
-  }
+    .editorial-split__content {
+      grid-column: span 6 / span 6;
+      order: 1;
+    }
 
-  .editorial-split--7-5 .editorial-split__content {
-    grid-column: span 7 / span 7;
-  }
+    .editorial-split__media {
+      grid-column: span 6 / span 6;
+      order: 2;
+    }
 
-  .editorial-split--7-5 .editorial-split__media {
-    grid-column: span 5 / span 5;
-  }
+    .editorial-split--hero .editorial-split__content {
+      grid-column: span 7 / span 7;
+    }
 
-  .editorial-split--5-7 .editorial-split__content {
-    grid-column: span 5 / span 5;
-  }
+    .editorial-split--hero .editorial-split__media {
+      grid-column: span 5 / span 5;
+    }
 
-  .editorial-split--5-7 .editorial-split__media {
-    grid-column: span 7 / span 7;
-  }
+    .editorial-split--7-5 .editorial-split__content {
+      grid-column: span 7 / span 7;
+    }
 
-  /* Đảo chiều so le: Ảnh / Khung minh họa bên trái, Nội dung bên phải */
-  .editorial-split--reversed .editorial-split__media {
-    order: 1;
-  }
+    .editorial-split--7-5 .editorial-split__media {
+      grid-column: span 5 / span 5;
+    }
 
-  .editorial-split--reversed .editorial-split__content {
-    order: 2;
+    .editorial-split--5-7 .editorial-split__content {
+      grid-column: span 5 / span 5;
+    }
+
+    .editorial-split--5-7 .editorial-split__media {
+      grid-column: span 7 / span 7;
+    }
+
+    /* Đảo chiều so le: Ảnh / Khung minh họa bên trái, Nội dung bên phải */
+    .editorial-split--reversed .editorial-split__media {
+      order: 1;
+    }
+
+    .editorial-split--reversed .editorial-split__content {
+      order: 2;
+    }
   }
 }
 

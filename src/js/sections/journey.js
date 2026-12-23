@@ -6,10 +6,12 @@ import {
   el,
   isSafeUrl,
 } from "../utils/dom.js";
+import { prefersReducedMotion } from "../utils/scroll.js";
 
 /**
  * Render section My Journey (#journey) theo bố cục so le:
- * - Desktop: Timeline dọc bên trái, tiêu đề & điểm nhấn bên phải (đảo chiều so với My Skills).
+ * - Desktop: Cụm tiêu đề bên phải đứng im (sticky) khi cuộn, cụm timeline bên trái cuộn
+ *   kèm hiệu ứng đường chỉ chạy đến từng giai đoạn thì giai đoạn đó xuất hiện.
  * - Mobile: Tiêu đề trước, timeline sau.
  */
 export function renderJourney() {
@@ -29,7 +31,10 @@ export function renderJourney() {
   const optionalSectionImage = isSafeUrl(journeySection.image)
     ? el(
         "div",
-        { className: "editorial-media-frame max-h-[380px] bg-ivory flex items-center justify-center" },
+        {
+          className:
+            "editorial-media-frame max-h-[380px] bg-ivory flex items-center justify-center",
+        },
         el("img", {
           className: "w-full h-auto max-h-[380px] object-cover object-center",
           attrs: {
@@ -66,14 +71,33 @@ export function renderJourney() {
       : null,
   );
 
+  // Cụm bên phải trên desktop: cố định (sticky) trong lúc cuộn qua các mốc timeline bên trái
   const contentColumn = el(
     "div",
-    { className: "editorial-split__content space-y-6" },
+    {
+      className:
+        "editorial-split__content space-y-6 lg:sticky lg:top-[104px] lg:self-start",
+    },
     heading,
     overviewCard,
   );
 
-  const timelineNodes = journeyItems.map((item, index) => {
+  const trackBg = el("div", {
+    className:
+      "absolute left-[11px] w-[2px] rounded-full bg-dusty-rose/45 pointer-events-none",
+    attrs: { "aria-hidden": "true" },
+  });
+
+  const threadActive = el("div", {
+    className:
+      "journey-thread-active absolute left-[11px] w-[2px] origin-top rounded-full bg-gradient-to-b from-rose via-terracotta to-burgundy pointer-events-none",
+    attrs: { "aria-hidden": "true" },
+  });
+  threadActive.style.transform = "scaleY(0)";
+
+  const stepRefs = [];
+
+  const timelineNodes = journeyItems.map((item) => {
     const highlights = (item.highlights || []).filter(
       (entry) => typeof entry === "string" && entry.trim(),
     );
@@ -97,73 +121,78 @@ export function renderJourney() {
         )
       : null;
 
-    return el(
-      "li",
-      { className: "relative pl-8 sm:pl-10 pb-8 last:pb-0" },
-      index < journeyItems.length - 1
+    const dot = el("span", {
+      className:
+        "journey-step__dot absolute left-0 top-1.5 w-6 h-6 rounded-full bg-blush border-2 border-burgundy/60 flex items-center justify-center z-10",
+      attrs: { "aria-hidden": "true" },
+    });
+
+    const card = el(
+      "article",
+      { className: "journey-step__card journal-card p-5 sm:p-6 space-y-3" },
+      item.period
         ? el("span", {
-            className:
-              "absolute left-[11px] top-6 bottom-0 w-px bg-dusty-rose/80",
-            attrs: { "aria-hidden": "true" },
+            className: "journal-badge",
+            text: item.period,
           })
         : null,
-      el("span", {
-        className:
-          "absolute left-0 top-1.5 w-6 h-6 rounded-full bg-blush border-2 border-burgundy flex items-center justify-center",
-        attrs: { "aria-hidden": "true" },
+      el("h3", {
+        className: "font-display text-xl font-semibold text-burgundy",
+        text: item.title,
       }),
-      el(
-        "article",
-        { className: "journal-card p-5 sm:p-6 space-y-3" },
-        item.period
-          ? el("span", {
-              className: "journal-badge",
-              text: item.period,
-            })
-          : null,
-        el("h3", {
-          className: "font-display text-xl font-semibold text-burgundy",
-          text: item.title,
-        }),
-        itemImage,
-        item.description
-          ? el("p", {
-              className: "text-sm md:text-[15px] text-text leading-relaxed",
-              text: item.description,
-            })
-          : null,
-        highlights.length > 0
-          ? el(
-              "ul",
-              { className: "space-y-1.5 pt-1 list-none m-0 p-0" },
-              highlights.map((highlight) =>
-                el(
-                  "li",
-                  {
-                    className:
-                      "flex items-start gap-2 text-xs sm:text-sm text-muted leading-relaxed",
-                  },
-                  el("span", {
-                    className:
-                      "mt-2 w-1.5 h-1.5 rounded-full bg-terracotta shrink-0",
-                    attrs: { "aria-hidden": "true" },
-                  }),
-                  el("span", { text: highlight }),
-                ),
+      itemImage,
+      item.description
+        ? el("p", {
+            className: "text-sm md:text-[15px] text-text leading-relaxed",
+            text: item.description,
+          })
+        : null,
+      highlights.length > 0
+        ? el(
+            "ul",
+            { className: "space-y-1.5 pt-1 list-none m-0 p-0" },
+            highlights.map((highlight) =>
+              el(
+                "li",
+                {
+                  className:
+                    "flex items-start gap-2 text-xs sm:text-sm text-muted leading-relaxed",
+                },
+                el("span", {
+                  className:
+                    "mt-2 w-1.5 h-1.5 rounded-full bg-terracotta shrink-0",
+                  attrs: { "aria-hidden": "true" },
+                }),
+                el("span", { text: highlight }),
               ),
-            )
-          : null,
-      ),
+            ),
+          )
+        : null,
     );
+
+    const li = el(
+      "li",
+      { className: "journey-step relative pl-9 sm:pl-11 pb-10 sm:pb-14 last:pb-0" },
+      dot,
+      card,
+    );
+
+    stepRefs.push({ li, dot });
+    return li;
   });
+
+  const timelineList = el(
+    "ol",
+    { className: "relative list-none m-0 p-0" },
+    trackBg,
+    threadActive,
+    timelineNodes,
+  );
 
   const mediaColumn = el(
     "div",
-    {
-      className: "editorial-split__media",
-      dataset: { reveal: "" },
-    },
-    el("ol", { className: "list-none m-0 p-0" }, timelineNodes),
+    { className: "editorial-split__media" },
+    timelineList,
   );
 
   section.appendChild(
@@ -181,4 +210,58 @@ export function renderJourney() {
       ),
     ),
   );
+
+  if (stepRefs.length === 0) return;
+
+  const updateTimelineThread = () => {
+    const firstDot = stepRefs[0].dot;
+    const lastDot = stepRefs[stepRefs.length - 1].dot;
+    const olRect = timelineList.getBoundingClientRect();
+    const firstRect = firstDot.getBoundingClientRect();
+    const lastRect = lastDot.getBoundingClientRect();
+
+    const trackStart = firstRect.top - olRect.top + firstRect.height / 2;
+    const trackEnd = lastRect.top - olRect.top + lastRect.height / 2;
+    const trackLength = Math.max(0, trackEnd - trackStart);
+
+    trackBg.style.top = `${trackStart}px`;
+    trackBg.style.height = `${trackLength}px`;
+    threadActive.style.top = `${trackStart}px`;
+    threadActive.style.height = `${trackLength}px`;
+
+    if (prefersReducedMotion()) {
+      threadActive.style.transform = "scaleY(1)";
+      stepRefs.forEach(({ li }) => li.classList.add("is-step-visible"));
+      return;
+    }
+
+    const needleY = window.innerHeight * 0.6;
+    const firstDotCenter = firstRect.top + firstRect.height / 2;
+    const drawnPx = Math.max(0, Math.min(trackLength, needleY - firstDotCenter));
+    const progress = trackLength > 0 ? drawnPx / trackLength : 1;
+
+    threadActive.style.transform = `scaleY(${progress.toFixed(4)})`;
+
+    for (const step of stepRefs) {
+      const dotRect = step.dot.getBoundingClientRect();
+      const dotCenter = dotRect.top + dotRect.height / 2;
+      const reached = dotCenter <= needleY + 8;
+      step.li.classList.toggle("is-step-visible", reached);
+    }
+  };
+
+  let ticking = false;
+  const scheduleUpdate = () => {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        updateTimelineThread();
+        ticking = false;
+      });
+    }
+  };
+
+  updateTimelineThread();
+  window.addEventListener("scroll", scheduleUpdate, { passive: true });
+  window.addEventListener("resize", scheduleUpdate, { passive: true });
 }
