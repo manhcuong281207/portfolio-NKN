@@ -1,32 +1,44 @@
 /**
- * Theo dõi các phần tử có [data-reveal] và kích hoạt hiển thị khi vào viewport.
- * Luôn đảm bảo nội dung không bị ẩn vĩnh viễn nếu trình duyệt không hỗ trợ Observer.
+ * Theo dõi từng section:
+ * - Khi kéo được khoảng 2/5 màn hình (40% từ đáy lên), kích hoạt toàn bộ item thuộc section đó cùng lúc.
+ * - Khi cuộn ngược lên và section rời vùng 2/5 màn hình, gỡ .is-visible để tua ngược hiệu ứng.
+ * - Giữ phần Hero (#home) hiển thị ngay khi ở đầu trang.
  */
 export function observeReveals(root = document) {
-  const targets = Array.from(root.querySelectorAll("[data-reveal]"));
-  if (targets.length === 0) return () => {};
+  const sections = Array.from(root.querySelectorAll("main > section[id]"));
+  if (sections.length === 0) return () => {};
 
   if (!("IntersectionObserver" in window)) {
-    targets.forEach((node) => node.classList.add("is-visible"));
+    sections.forEach((section) => section.classList.add("is-visible"));
     return () => {};
   }
 
+  const shouldKeepHeroVisible = (section) =>
+    window.scrollY < 24 && section.id === "home";
+
+  sections.forEach((section) => {
+    if (shouldKeepHeroVisible(section)) {
+      section.classList.add("is-visible");
+    }
+  });
+
   const observer = new IntersectionObserver(
-    (entries, obs) => {
+    (entries) => {
       for (const entry of entries) {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting || shouldKeepHeroVisible(entry.target)) {
           entry.target.classList.add("is-visible");
-          obs.unobserve(entry.target);
+        } else {
+          entry.target.classList.remove("is-visible");
         }
       }
     },
     {
-      threshold: 0.12,
-      rootMargin: "0px 0px -40px 0px",
+      threshold: 0,
+      rootMargin: "0px 0px -40% 0px",
     },
   );
 
-  targets.forEach((node) => observer.observe(node));
+  sections.forEach((section) => observer.observe(section));
   return () => observer.disconnect();
 }
 

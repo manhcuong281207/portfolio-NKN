@@ -1,36 +1,19 @@
-import "../style.css";
 import { siteConfig } from "./data/site.js";
-import { personalInfo } from "./data/personal.js";
 import { renderNavbar } from "./components/navbar.js";
 import { renderFooter } from "./components/footer.js";
-import { clearElement, createIcon, createSectionHeading, el, isSafeUrl } from "./utils/dom.js";
+import { renderHero } from "./sections/hero.js";
+import { renderAbout } from "./sections/about.js";
+import { clearElement, createIcon, createSectionHeading, el } from "./utils/dom.js";
 import { observeActiveSection, observeReveals } from "./utils/observer.js";
 
 /**
- * Tạo khung ảnh hoặc khung minh họa cho cột media trong bố cục so le.
+ * Tạo khung minh họa cho các section chờ triển khai ở Giai đoạn 3.
  */
-function createEditorialMediaCard({ imageSrc, imageAlt, aspectClass = "aspect-[4/3]", badgeText, captionText, icon = "sparkles" }) {
-  if (isSafeUrl(imageSrc)) {
-    return el(
-      "div",
-      {
-        className: `editorial-media-frame ${aspectClass}`,
-        dataset: { reveal: "" },
-      },
-      el("img", {
-        attrs: {
-          src: imageSrc,
-          alt: imageAlt || "",
-          loading: "lazy",
-        },
-      }),
-    );
-  }
-
+function createUpcomingMediaCard({ badgeText, captionText, icon = "sparkles" }) {
   return el(
     "div",
     {
-      className: `editorial-media-frame ${aspectClass} flex flex-col justify-between p-7 md:p-9`,
+      className: "editorial-media-frame aspect-[4/3] flex flex-col justify-between p-7 md:p-9",
       dataset: { reveal: "" },
     },
     el(
@@ -70,90 +53,10 @@ function createEditorialMediaCard({ imageSrc, imageAlt, aspectClass = "aspect-[4
 }
 
 /**
- * Hiển thị khung nền bố cục so le (alternating) cho từng section.
- * Hero: chữ trái - ảnh phải -> About: ảnh trái - chữ phải -> tiếp tục đảo chiều luân phiên.
+ * Hiển thị khung giữ chỗ bố cục so le cho các section của Giai đoạn 3.
  */
-function renderFoundationShell() {
-  const hero = document.querySelector("#home");
-  if (hero) {
-    clearElement(hero);
-
-    const heroContent = el(
-      "div",
-      { className: "editorial-split__content space-y-5", dataset: { reveal: "" } },
-      el("p", {
-        className: "section-eyebrow",
-        text: personalInfo.heroGreeting,
-      }),
-      el("h1", {
-        className:
-          "font-display text-4xl sm:text-5xl lg:text-[62px] font-semibold text-burgundy leading-[1.15]",
-        text: personalInfo.fullName,
-        attrs: { id: "hero-heading" },
-      }),
-      el("p", {
-        className: "font-display italic text-xl md:text-2xl text-terracotta",
-        text: `${personalInfo.title} · ${siteConfig.siteName}`,
-      }),
-      el("p", {
-        className: "max-w-xl text-base text-text leading-relaxed",
-        text: personalInfo.heroDescription,
-      }),
-      el(
-        "div",
-        { className: "pt-2 flex flex-wrap gap-3" },
-        el("a", {
-          className: "btn-primary",
-          text: "Explore My Journey",
-          attrs: { href: "#journey" },
-        }),
-        el("a", {
-          className: "btn-secondary",
-          text: "About Me",
-          attrs: { href: "#about" },
-        }),
-      ),
-    );
-
-    const heroMedia = el(
-      "div",
-      { className: "editorial-split__media" },
-      createEditorialMediaCard({
-        imageSrc: personalInfo.avatar,
-        imageAlt: personalInfo.avatarAlt,
-        aspectClass: "aspect-[4/5] max-w-md mx-auto lg:ml-auto",
-        badgeText: "Portrait",
-        captionText: "Ảnh chân dung sẽ hiển thị tại đây.",
-        icon: "heart",
-      }),
-    );
-
-    hero.appendChild(
-      el(
-        "div",
-        { className: "journal-container" },
-        el(
-          "div",
-          { className: "editorial-split editorial-split--hero" },
-          heroContent,
-          heroMedia,
-        ),
-      ),
-    );
-  }
-
+function renderUpcomingSections() {
   const alternatingSections = [
-    {
-      id: "about",
-      headingId: "about-heading",
-      eyebrow: "About Me",
-      title: "Giới thiệu bản thân",
-      subtitle: "Cột ảnh/minh họa bên trái — nội dung giới thiệu bên phải (đảo chiều so với Hero).",
-      reversed: true,
-      badge: "01 · Personal Story",
-      caption: "Khung ảnh phụ hoặc trích dẫn cá nhân (Giai đoạn 2).",
-      icon: "heart",
-    },
     {
       id: "skills",
       headingId: "skills-heading",
@@ -244,8 +147,7 @@ function renderFoundationShell() {
     const mediaColumn = el(
       "div",
       { className: "editorial-split__media" },
-      createEditorialMediaCard({
-        aspectClass: "aspect-[4/3]",
+      createUpcomingMediaCard({
         badgeText: item.badge,
         captionText: item.caption,
         icon: item.icon,
@@ -275,7 +177,9 @@ function initApp() {
   document.documentElement.classList.add("js-motion");
 
   const navLinks = renderNavbar();
-  renderFoundationShell();
+  renderHero();
+  renderAbout();
+  renderUpcomingSections();
   renderFooter();
 
   const sections = document.querySelectorAll("main > section[id]");

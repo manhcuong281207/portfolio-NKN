@@ -17,6 +17,29 @@
     href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap"
     rel="stylesheet"
   />
+
+  <style>
+    body {
+      margin: 0;
+      background-color: #FFF9F5;
+      color: #514744;
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+  </style>
+
+  <link rel="stylesheet" href="/src/style.css" />
+  <script type="module" src="/src/js/main.js"></script>
 </head>
 
 <body>
@@ -29,21 +52,19 @@
   <header id="site-header" class="sticky top-0 z-40"></header>
 
   <main id="main-content" tabindex="-1">
-    <section id="home" class="section-shell" tabindex="-1" aria-labelledby="hero-heading"></section>
-    <section id="about" class="section-shell bg-white" tabindex="-1" aria-labelledby="about-heading"></section>
-    <section id="skills" class="section-shell" tabindex="-1" aria-labelledby="skills-heading"></section>
-    <section id="journey" class="section-shell bg-blush/45" tabindex="-1" aria-labelledby="journey-heading"></section>
-    <section id="projects" class="section-shell bg-white" tabindex="-1" aria-labelledby="projects-heading"></section>
-    <section id="goals" class="section-shell" tabindex="-1" aria-labelledby="goals-heading"></section>
-    <section id="reflection" class="section-shell bg-blush/45" tabindex="-1" aria-labelledby="reflection-heading"></section>
-    <section id="contact" class="section-shell bg-white" tabindex="-1" aria-labelledby="contact-heading"></section>
+    <section id="home" class="section-shell section-shell--hero is-visible" data-reveal-style="rise" tabindex="-1" aria-labelledby="hero-heading"></section>
+    <section id="about" class="section-shell bg-white" data-reveal-style="split" tabindex="-1" aria-labelledby="about-heading"></section>
+    <section id="skills" class="section-shell" data-reveal-style="pop" tabindex="-1" aria-labelledby="skills-heading"></section>
+    <section id="journey" class="section-shell bg-blush/45" data-reveal-style="slide-left" tabindex="-1" aria-labelledby="journey-heading"></section>
+    <section id="projects" class="section-shell bg-white" data-reveal-style="zoom-rise" tabindex="-1" aria-labelledby="projects-heading"></section>
+    <section id="goals" class="section-shell" data-reveal-style="slide-right" tabindex="-1" aria-labelledby="goals-heading"></section>
+    <section id="reflection" class="section-shell bg-blush/45" data-reveal-style="split" tabindex="-1" aria-labelledby="reflection-heading"></section>
+    <section id="contact" class="section-shell bg-white" data-reveal-style="rise" tabindex="-1" aria-labelledby="contact-heading"></section>
   </main>
 
   <footer id="site-footer"></footer>
 
   <div id="back-to-top-slot"></div>
-
-  <script type="module" src="/src/js/main.js"></script>
 </body>
 
 </html>

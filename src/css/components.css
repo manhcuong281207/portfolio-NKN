@@ -20,17 +20,34 @@
 .section-shell {
   padding-block: 56px;
   scroll-margin-top: 90px;
+  overflow-x: clip;
+}
+
+.section-shell--hero {
+  display: flex;
+  align-items: center;
+  min-height: calc(100vh - 72px);
+  min-height: calc(100svh - 72px);
+  padding-block: 40px 56px;
 }
 
 @media (min-width: 768px) {
   .section-shell {
     padding-block: 76px;
   }
+
+  .section-shell--hero {
+    padding-block: 48px 64px;
+  }
 }
 
 @media (min-width: 1024px) {
   .section-shell {
     padding-block: 96px;
+  }
+
+  .section-shell--hero {
+    padding-block: 48px 64px;
   }
 }
 

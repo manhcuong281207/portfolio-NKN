@@ -1,4 +1,6 @@
 import avatarImg from "../../assets/me/me1.png";
+import courtImg from "../../assets/law/court1.jpg";
+import schoolLogo from "../../assets/school/Logo.svg";
 
 /**
  * Thông tin cá nhân của chủ website.
@@ -10,11 +12,14 @@ export const personalInfo = {
   displayName: "Khánh Ninh",
   title: "A Law Student",
   major: "Ngành Luật",
-  university: "[Mẫu] Trường Đại học của bạn",
+  university: "Trường Đại học Luật – ĐHQGHN (VNU-UL)",
+  schoolShortName: "VNU-UL",
+  schoolLogo,
   avatar: avatarImg,
   avatarAlt: "Ảnh chân dung của Nguyễn Khánh Ninh",
-  secondaryImage: "",
-  secondaryImageAlt: "Khoảnh khắc học tập của Nguyễn Khánh Ninh",
+  secondaryImage: courtImg,
+  secondaryImageAlt: "Tòa nhà Tòa án Nhân dân Tối cao",
+  secondaryImageCaption: "Không gian pháp đình — nguồn cảm hứng học tập ngành Luật",
   heroGreeting: "HELLO, NICE TO MEET YOU!",
   heroDescription:
     "[Mẫu] Chào mừng bạn đến với không gian cá nhân, nơi mình lưu giữ hành trình học Luật, những kỹ năng đang rèn luyện và sáu bài tập thành phần của học phần.",

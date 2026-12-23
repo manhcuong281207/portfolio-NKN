@@ -47,6 +47,7 @@ const ICON_PATHS = {
     "M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z",
   ],
   "arrow-up": ["m5 12 7-7 7 7", "M12 19V5"],
+  "arrow-down": ["M12 5v14", "m19 12-7 7-7-7"],
   "arrow-right": ["M5 12h14", "m12 5 7 7-7 7"],
   "external-link": [
     "M15 3h6v6",
@@ -75,6 +76,10 @@ const ICON_PATHS = {
     "M10 9H8",
     "M16 13H8",
     "M16 17H8",
+  ],
+  quote: [
+    "M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z",
+    "M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z",
   ],
 };
 
@@ -176,6 +181,59 @@ export function createIcon(name, className = "w-5 h-5") {
     path.setAttribute("d", d);
     svg.appendChild(path);
   }
+
+  return svg;
+}
+
+/**
+ * Tạo họa tiết nơ/ribbon trang trí tinh tế (không mang tính trẻ em, ẩn với screen reader).
+ */
+export function createRibbonAccent(className = "w-10 h-10") {
+  const svg = document.createElementNS(SVG_NS, "svg");
+  svg.setAttribute("viewBox", "0 0 48 48");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("aria-hidden", "true");
+  if (className) {
+    svg.setAttribute("class", className);
+  }
+
+  const paths = [
+    {
+      d: "M24 24c-5.5-7.5-14-10.5-17-6.5-2.8 3.8 1.8 10 17 6.5Z",
+      fill: "#F6E5EA",
+      stroke: "#BD765F",
+    },
+    {
+      d: "M24 24c5.5-7.5 14-10.5 17-6.5 2.8 3.8-1.8 10-17 6.5Z",
+      fill: "#F6E5EA",
+      stroke: "#BD765F",
+    },
+    {
+      d: "M22 25.5 14.5 38M26 25.5 33.5 38",
+      fill: "none",
+      stroke: "#BD765F",
+    },
+  ];
+
+  for (const item of paths) {
+    const path = document.createElementNS(SVG_NS, "path");
+    path.setAttribute("d", item.d);
+    path.setAttribute("fill", item.fill);
+    path.setAttribute("stroke", item.stroke);
+    path.setAttribute("stroke-width", "1.75");
+    path.setAttribute("stroke-linecap", "round");
+    path.setAttribute("stroke-linejoin", "round");
+    svg.appendChild(path);
+  }
+
+  const knot = document.createElementNS(SVG_NS, "circle");
+  knot.setAttribute("cx", "24");
+  knot.setAttribute("cy", "24");
+  knot.setAttribute("r", "3.2");
+  knot.setAttribute("fill", "#E8B7C4");
+  knot.setAttribute("stroke", "#874B45");
+  knot.setAttribute("stroke-width", "1.5");
+  svg.appendChild(knot);
 
   return svg;
 }
