@@ -9,7 +9,8 @@ import {
 
 /**
  * Render section Academic Projects (#projects):
- * Phần đầu dùng bố cục so le giới thiệu học phần, bên dưới là lưới 6 bài tập thành phần.
+ * - Máy tính / Tablet (>= 768px): hiển thị toàn bộ 6 bài tập dạng lưới.
+ * - Điện thoại (< 768px): chỉ hiển thị 1 bài tại một thời điểm kèm nút chuyển bài (Next / Trước).
  */
 export function renderProjects() {
   const section = document.querySelector("#projects");
@@ -73,8 +74,10 @@ export function renderProjects() {
   );
 
   const statusLabels = projectsSection.statusLabels || {};
+  const mobileLabels = projectsSection.mobileControls || {};
+  let activeIndex = 0;
 
-  const projectCards = projects.map((project) => {
+  const projectCards = projects.map((project, index) => {
     const isCompleted = project.status === "completed";
     const hasDetailUrl = isSafeUrl(project.detailUrl);
     const evidenceList = (project.evidence || []).filter(
@@ -150,7 +153,12 @@ export function renderProjects() {
 
     return el(
       "li",
-      { className: "flex" },
+      {
+        className:
+          index === 0
+            ? "project-card-item is-mobile-active flex"
+            : "project-card-item flex",
+      },
       el(
         "article",
         {
@@ -215,7 +223,86 @@ export function renderProjects() {
     projectCards,
   );
 
+  const counterText = el("span", {
+    className: "text-sm font-medium text-burgundy tabular-nums",
+    text: `${activeIndex + 1} / ${totalCount}`,
+    attrs: { "aria-live": "polite" },
+  });
+
+  const prevBtn = el(
+    "button",
+    {
+      className: "btn-secondary text-sm px-4",
+      attrs: {
+        type: "button",
+        "aria-label": mobileLabels.prevAriaLabel || "Previous",
+      },
+    },
+    createIcon("arrow-left", "w-4 h-4"),
+    el("span", { text: mobileLabels.prevLabel || "Previous" }),
+  );
+
+  const nextBtn = el(
+    "button",
+    {
+      className: "btn-primary text-sm px-5",
+      attrs: {
+        type: "button",
+        "aria-label": mobileLabels.nextAriaLabel || "Next",
+      },
+    },
+    el("span", { text: mobileLabels.nextLabel || "Next" }),
+    createIcon("arrow-right", "w-4 h-4"),
+  );
+
+  const syncPagerButtons = () => {
+    prevBtn.disabled = activeIndex <= 0;
+    nextBtn.disabled = activeIndex >= totalCount - 1;
+  };
+
+  const updateActiveCard = (nextIndex) => {
+    if (totalCount === 0) return;
+    const clampedIndex = Math.max(0, Math.min(totalCount - 1, nextIndex));
+    if (clampedIndex === activeIndex) return;
+
+    activeIndex = clampedIndex;
+
+    projectCards.forEach((card, idx) => {
+      const isActive = idx === activeIndex;
+      card.classList.toggle("is-mobile-active", isActive);
+      card.classList.toggle("is-switched", isActive);
+    });
+
+    counterText.textContent = `${activeIndex + 1} / ${totalCount}`;
+    syncPagerButtons();
+  };
+
+  prevBtn.addEventListener("click", () => updateActiveCard(activeIndex - 1));
+  nextBtn.addEventListener("click", () => updateActiveCard(activeIndex + 1));
+  syncPagerButtons();
+
+  const mobilePager =
+    totalCount > 1
+      ? el(
+          "div",
+          {
+            className:
+              "mt-5 flex md:hidden items-center justify-between gap-3",
+            dataset: { reveal: "" },
+          },
+          prevBtn,
+          counterText,
+          nextBtn,
+        )
+      : null;
+
   section.appendChild(
-    el("div", { className: "journal-container" }, headerSplit, gridWrapper),
+    el(
+      "div",
+      { className: "journal-container" },
+      headerSplit,
+      gridWrapper,
+      mobilePager,
+    ),
   );
 }

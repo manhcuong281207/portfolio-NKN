@@ -97,10 +97,28 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .btn-primary:hover,
-  .btn-secondary:hover {
+  .btn-primary:hover:not(:disabled),
+  .btn-secondary:hover:not(:disabled) {
     transform: translateY(-2px);
   }
+}
+
+.btn-primary:disabled,
+.btn-secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.btn-primary:disabled:hover {
+  background-color: var(--color-burgundy);
+  border-color: var(--color-burgundy);
+}
+
+.btn-secondary:disabled:hover {
+  background-color: var(--color-blush);
+  border-color: var(--color-terracotta);
 }
 
 .journal-card {
@@ -259,6 +277,16 @@
 @media (prefers-reduced-motion: no-preference) {
   .editorial-media-frame:hover img {
     transform: scale(1.025);
+  }
+}
+
+@media (max-width: 767px) {
+  .project-card-item {
+    display: none;
+  }
+
+  .project-card-item.is-mobile-active {
+    display: flex;
   }
 }
 

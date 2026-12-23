@@ -19,6 +19,12 @@ export const projectsSection = {
   mediaPlaceholderPrefix: "Minh chứng",
   detailButtonLabel: "Xem bài tập chi tiết",
   pendingDetailNote: "Nội dung chi tiết sẽ được cập nhật sau.",
+  mobileControls: {
+    prevLabel: "Bài trước",
+    nextLabel: "Next",
+    prevAriaLabel: "Xem bài tập trước",
+    nextAriaLabel: "Xem bài tập tiếp theo",
+  },
 };
 
 export const projects = [
