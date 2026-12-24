@@ -525,87 +525,27 @@
     background-color: var(--color-ivory);
   }
 
-  /* Hộp thoại trang chi tiết bài tập (Native top-layer dialog) */
-  .project-reader-dialog {
-    margin: auto;
-    padding: 0;
-    width: min(920px, calc(100vw - 24px));
-    max-height: min(90vh, 860px);
-    max-height: min(90svh, 860px);
-    border: 1px solid rgb(232 183 196 / 0.85);
-    border-radius: 24px;
-    background-color: var(--color-ivory);
-    color: var(--color-text);
-    box-shadow: 0 32px 70px -24px rgb(81 71 68 / 0.45);
-    overflow: hidden;
+  /* Trang đọc chi tiết bài tập */
+  .project-article-card {
     user-select: text;
     -webkit-user-select: text;
-    opacity: 0;
-    transition-property: opacity, transform, display, overlay;
-    transition-duration: 0.26s;
-    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-    transition-behavior: allow-discrete;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .project-reader-dialog {
-      transform: translateY(14px) scale(0.97);
-    }
+  .project-article-card:hover {
+    transform: none;
+    border-color: rgb(225 206 198 / 0.92);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.9),
+      0 2px 6px -2px rgb(81 71 68 / 0.05),
+      0 18px 38px -24px rgb(135 75 69 / 0.34);
   }
 
-  .project-reader-dialog:is([open]):where(:not([data-closing])) {
-    display: flex;
-    flex-direction: column;
-    opacity: 1;
-
-    @starting-style {
-      opacity: 0;
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      transform: translateY(0) scale(1);
-
-      @starting-style {
-        transform: translateY(14px) scale(0.97);
-      }
-    }
+  .project-nav-scroll {
+    scrollbar-width: none;
   }
 
-  .project-reader-dialog[data-closing] {
-    display: flex;
-    flex-direction: column;
-    opacity: 0;
-
-    @media (prefers-reduced-motion: no-preference) {
-      transform: translateY(12px) scale(0.97);
-    }
-  }
-
-  .project-reader-dialog::backdrop {
-    background-color: rgb(81 71 68 / 0);
-    transition-property: background-color, display, overlay;
-    transition-duration: 0.24s;
-    transition-timing-function: ease-out;
-    transition-behavior: allow-discrete;
-  }
-
-  .project-reader-dialog:is([open]):where(:not([data-closing]))::backdrop {
-    background-color: rgb(62 47 44 / 0.52);
-
-    @starting-style {
-      background-color: rgb(81 71 68 / 0);
-    }
-  }
-
-  .project-reader-dialog[data-closing]::backdrop {
-    background-color: rgb(81 71 68 / 0);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .project-reader-dialog,
-    .project-reader-dialog::backdrop {
-      transition-duration: 0.1s;
-    }
+  .project-nav-scroll::-webkit-scrollbar {
+    display: none;
   }
 
   .project-reader-table {

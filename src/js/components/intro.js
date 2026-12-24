@@ -10,7 +10,11 @@ export function initIntro() {
   if (!splash) return;
 
   const introConfig = siteConfig.intro || {};
-  if (introConfig.enabled === false || prefersReducedMotion()) {
+  if (
+    introConfig.enabled === false ||
+    Boolean(window.location.hash) ||
+    prefersReducedMotion()
+  ) {
     splash.remove();
     return;
   }

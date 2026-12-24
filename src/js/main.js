@@ -13,6 +13,14 @@ import { renderReflection } from "./sections/reflection.js";
 import { renderContact } from "./sections/contact.js";
 import { observeActiveSection, observeReveals } from "./utils/observer.js";
 import { createSectionSeam } from "./utils/dom.js";
+import { getProjectPageUrl } from "./utils/project-detail.js";
+
+function redirectLegacyProjectHash() {
+  const match = window.location.hash.match(/^#project=([a-zA-Z0-9_-]+)$/);
+  if (!match) return false;
+  window.location.replace(getProjectPageUrl(match[1]));
+  return true;
+}
 
 function applySectionSeams() {
   const seams = [
@@ -34,6 +42,7 @@ function applySectionSeams() {
 }
 
 function initApp() {
+  if (redirectLegacyProjectHash()) return;
   document.documentElement.classList.add("js-motion");
 
   initIntro();

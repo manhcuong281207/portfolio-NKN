@@ -61,9 +61,14 @@
     line-height: 1.2;
   }
 
-  :where(a:any-link, button, summary, [tabindex]):focus-visible {
+  :where(a:any-link, button, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
     outline: 3px solid var(--color-burgundy);
     outline-offset: 3px;
+  }
+
+  main[tabindex="-1"]:focus,
+  section[tabindex="-1"]:focus {
+    outline: none;
   }
 }
 
