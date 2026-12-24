@@ -20,6 +20,7 @@
 @layer base {
   html {
     scroll-padding-top: 90px;
+    touch-action: manipulation;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -37,8 +38,15 @@
     line-height: 1.7;
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
+    touch-action: manipulation;
     user-select: none;
     -webkit-user-select: none;
+  }
+
+  a,
+  button,
+  [role="button"] {
+    touch-action: manipulation;
   }
 
   img {

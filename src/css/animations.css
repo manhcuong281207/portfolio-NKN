@@ -284,4 +284,9 @@
   .journey-thread-active {
     transform: scaleY(1) !important;
   }
+
+  .journey-backdrop__slide {
+    transition: none;
+    transform: none;
+  }
 }

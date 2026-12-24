@@ -104,7 +104,7 @@ export function renderProjects() {
           "div",
           {
             className:
-              "aspect-[16/10] rounded-xl overflow-hidden border border-border bg-ivory",
+              "h-[180px] sm:h-[196px] w-full shrink-0 rounded-xl overflow-hidden border border-border bg-ivory",
           },
           el("img", {
             className: "w-full h-full object-cover object-center",
@@ -120,7 +120,7 @@ export function renderProjects() {
           "div",
           {
             className:
-              "aspect-[16/10] rounded-xl border border-dashed border-dusty-rose bg-ivory/75 flex flex-col items-center justify-center p-4 text-center gap-2",
+              "h-[180px] sm:h-[196px] w-full shrink-0 rounded-xl border border-dashed border-dusty-rose bg-ivory/75 flex flex-col items-center justify-center p-4 text-center gap-2",
             attrs: { "aria-hidden": "true" },
           },
           createIcon("file-text", "w-6 h-6 text-rose"),
@@ -135,21 +135,27 @@ export function renderProjects() {
           "a",
           {
             className:
-              "btn-secondary text-xs sm:text-sm w-full justify-between",
+              "btn-secondary text-xs sm:text-sm w-full justify-between shrink-0",
             attrs: {
               href: project.detailUrl,
               target: "_blank",
               rel: "noopener noreferrer",
             },
           },
-          el("span", { text: projectsSection.detailButtonLabel }),
-          createIcon("external-link", "w-4 h-4"),
+          el("span", { className: "truncate", text: projectsSection.detailButtonLabel }),
+          createIcon("external-link", "w-4 h-4 shrink-0"),
         )
-      : el("p", {
-          className:
-            "pt-2 border-t border-border/80 text-xs text-muted italic",
-          text: projectsSection.pendingDetailNote,
-        });
+      : el(
+          "div",
+          {
+            className:
+              "min-h-[44px] pt-2 border-t border-border/80 flex items-center shrink-0",
+          },
+          el("p", {
+            className: "text-xs text-muted italic line-clamp-2",
+            text: projectsSection.pendingDetailNote,
+          }),
+        );
 
     return el(
       "li",
@@ -163,17 +169,17 @@ export function renderProjects() {
         "article",
         {
           className:
-            "journal-card p-5 sm:p-6 flex flex-col justify-between gap-4 w-full",
+            "journal-card p-5 sm:p-6 flex flex-col justify-between gap-4 w-full h-[520px] sm:h-[545px] overflow-hidden",
         },
         el(
           "div",
-          { className: "space-y-4" },
+          { className: "flex flex-col gap-3.5 min-h-0 flex-1 overflow-hidden" },
           el(
             "div",
-            { className: "flex items-center justify-between gap-2" },
+            { className: "flex items-center justify-between gap-2 min-h-[28px] shrink-0" },
             el("span", {
               className:
-                "font-display text-sm font-semibold tracking-wider text-terracotta",
+                "font-display text-sm font-semibold tracking-wider text-terracotta truncate",
               text: `${project.number} · ${project.category}`,
             }),
             statusBadge,
@@ -181,32 +187,36 @@ export function renderProjects() {
           mediaPreview,
           el(
             "div",
-            { className: "space-y-2" },
+            { className: "space-y-2 min-h-0 flex-1 overflow-hidden" },
             el("h3", {
               className:
-                "font-display text-lg md:text-xl font-semibold text-burgundy leading-snug",
+                "font-display text-lg md:text-xl font-semibold text-burgundy leading-snug line-clamp-2 min-h-[3.15rem]",
               text: project.title,
             }),
             project.description
               ? el("p", {
-                  className: "text-sm text-text leading-relaxed",
+                  className: "text-sm text-text leading-relaxed line-clamp-3",
                   text: project.description,
                 })
               : null,
           ),
-          evidenceList.length > 0
-            ? el(
-                "ul",
-                { className: "flex flex-wrap gap-1.5 list-none m-0 p-0" },
-                evidenceList.map((tag) =>
-                  el("li", {
-                    className:
-                      "px-2.5 py-0.5 rounded-full bg-blush/70 text-[11px] font-medium text-burgundy",
-                    text: tag,
-                  }),
-                ),
-              )
-            : null,
+          el(
+            "div",
+            { className: "h-[28px] shrink-0 overflow-hidden" },
+            evidenceList.length > 0
+              ? el(
+                  "ul",
+                  { className: "flex flex-nowrap gap-1.5 list-none m-0 p-0 overflow-hidden" },
+                  evidenceList.map((tag) =>
+                    el("li", {
+                      className:
+                        "px-2.5 py-0.5 rounded-full bg-blush/70 text-[11px] font-medium text-burgundy whitespace-nowrap truncate max-w-[140px]",
+                      text: tag,
+                    }),
+                  ),
+                )
+              : null,
+          ),
         ),
         footerAction,
       ),

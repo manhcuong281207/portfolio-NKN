@@ -496,6 +496,125 @@
     filter: blur(18px);
     will-change: transform, opacity;
   }
+
+  /* Nền động theo từng giai đoạn ở My Journey (cố định trong viewport, chỉ mờ hiện không zoom/trượt) */
+  .journey-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: clip;
+    pointer-events: none;
+  }
+
+  .journey-backdrop::before,
+  .journey-backdrop::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    height: 110px;
+    pointer-events: none;
+  }
+
+  .journey-backdrop::before {
+    top: 0;
+    background: linear-gradient(to bottom, #ffffff 0%, transparent 100%);
+  }
+
+  .journey-backdrop::after {
+    bottom: 0;
+    background: linear-gradient(to top, #ffffff 0%, transparent 100%);
+  }
+
+  .journey-backdrop__sticky {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+  }
+
+  .journey-backdrop__slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 550ms ease;
+  }
+
+  .journey-backdrop__slide.is-active {
+    opacity: 1;
+  }
+
+  .journey-backdrop__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: blur(2px) saturate(0.75) sepia(0.16) contrast(0.96) brightness(1.04);
+  }
+
+  .journey-backdrop__tint {
+    position: absolute;
+    inset: 0;
+  }
+
+  .journey-backdrop__scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      to bottom,
+      rgb(255 249 245 / 0.78) 0%,
+      rgb(255 249 245 / 0.42) 50%,
+      rgb(255 249 245 / 0.62) 100%
+    );
+  }
+
+  @media (min-width: 1024px) {
+    .journey-backdrop__scrim {
+      background: linear-gradient(
+        to left,
+        rgb(255 249 245 / 0.88) 0%,
+        rgb(255 249 245 / 0.76) 36%,
+        rgb(255 249 245 / 0.24) 64%,
+        transparent 100%
+      );
+    }
+  }
+
+  .journey-step__media {
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-ivory);
+  }
+
+  .journey-step__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      155deg,
+      rgb(246 229 234 / 0.24) 0%,
+      rgb(255 249 245 / 0.08) 45%,
+      rgb(135 75 69 / 0.14) 100%
+    );
+  }
+
+  .journey-card-elevated {
+    background-color: rgb(255 255 255 / 0.92);
+    backdrop-filter: blur(10px);
+    border-color: rgb(232 183 196 / 0.65);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.95),
+      0 6px 18px -8px rgb(81 71 68 / 0.08),
+      0 22px 46px -24px rgb(135 75 69 / 0.34);
+  }
 }
 
 @media (max-width: 767px) {

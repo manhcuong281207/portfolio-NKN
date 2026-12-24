@@ -9,16 +9,69 @@ import {
 import { prefersReducedMotion } from "../utils/scroll.js";
 
 /**
- * Render section My Journey (#journey) theo bố cục so le:
- * - Desktop: Cụm tiêu đề bên phải đứng im (sticky) khi cuộn, cụm timeline bên trái cuộn
- *   kèm hiệu ứng đường chỉ chạy đến từng giai đoạn thì giai đoạn đó xuất hiện.
- * - Mobile: Tiêu đề trước, timeline sau.
+ * Render section My Journey (#journey):
+ * - Desktop: Cụm tiêu đề bên phải đứng im (sticky), cụm timeline bên trái cuộn
+ *   kèm đường chỉ chạy tới mốc nào mốc đó hiện ra.
+ * - Nền toàn section chuyển đổi mượt mà theo ảnh của từng giai đoạn với lớp filter/scrim dịu
+ *   giữ đồng bộ tông màu và bảo đảm độ tương phản chữ.
  */
 export function renderJourney() {
   const section = document.querySelector("#journey");
   if (!section) return;
 
   clearElement(section);
+
+  const backdropSlides = journeyItems.map((item, idx) => {
+    const hasImage = isSafeUrl(item.image);
+    const slideImg = hasImage
+      ? el("img", {
+          className: "journey-backdrop__img",
+          attrs: {
+            src: item.image,
+            alt: "",
+            loading: "lazy",
+            decoding: "async",
+          },
+        })
+      : null;
+
+    if (slideImg && item.imageFilter) {
+      slideImg.style.filter = `blur(2px) ${item.imageFilter}`;
+    }
+
+    const tintLayer = el("div", {
+      className: "journey-backdrop__tint",
+    });
+    tintLayer.style.background =
+      item.backdropTint ||
+      "linear-gradient(125deg, rgb(255 249 245 / 0.45) 0%, rgb(246 229 234 / 0.5) 100%)";
+
+    return el(
+      "div",
+      {
+        className:
+          idx === 0
+            ? "journey-backdrop__slide is-active"
+            : "journey-backdrop__slide",
+      },
+      slideImg,
+      tintLayer,
+    );
+  });
+
+  const backdrop = el(
+    "div",
+    {
+      className: "journey-backdrop",
+      attrs: { "aria-hidden": "true" },
+    },
+    el(
+      "div",
+      { className: "journey-backdrop__sticky" },
+      backdropSlides,
+      el("div", { className: "journey-backdrop__scrim" }),
+    ),
+  );
 
   const heading = createSectionHeading({
     eyebrow: journeySection.eyebrow,
@@ -27,6 +80,17 @@ export function renderJourney() {
     headingId: "journey-heading",
   });
   heading.classList.remove("mb-10", "md:mb-12");
+
+  const activeStageCount = el("span", {
+    className:
+      "px-2.5 py-0.5 rounded-full bg-blush border border-dusty-rose/70 text-[11px] font-semibold text-burgundy tabular-nums",
+    text: journeyItems.length > 0 ? `01 / 0${journeyItems.length}` : "00 / 00",
+  });
+
+  const activeStageTitle = el("p", {
+    className: "text-xs sm:text-sm font-medium text-burgundy leading-snug",
+    text: journeyItems[0]?.period || "",
+  });
 
   const optionalSectionImage = isSafeUrl(journeySection.image)
     ? el(
@@ -50,17 +114,22 @@ export function renderJourney() {
   const overviewCard = el(
     "div",
     {
-      className: "journal-card p-6 space-y-3",
+      className: "journal-card journey-card-elevated p-6 space-y-4",
       dataset: { reveal: "" },
     },
     el(
       "div",
-      { className: "flex items-center gap-2.5 text-terracotta" },
-      createIcon("sprout", "w-5 h-5"),
-      el("span", {
-        className: "text-xs font-semibold uppercase tracking-[0.14em]",
-        text: journeySection.cardBadge,
-      }),
+      { className: "flex items-center justify-between gap-2.5" },
+      el(
+        "div",
+        { className: "flex items-center gap-2 text-terracotta" },
+        createIcon("sprout", "w-5 h-5"),
+        el("span", {
+          className: "text-xs font-semibold uppercase tracking-[0.14em]",
+          text: journeySection.cardBadge,
+        }),
+      ),
+      activeStageCount,
     ),
     optionalSectionImage,
     journeySection.cardDescription
@@ -68,6 +137,21 @@ export function renderJourney() {
           className: "text-sm text-text leading-relaxed",
           text: journeySection.cardDescription,
         })
+      : null,
+    journeyItems.length > 0
+      ? el(
+          "div",
+          {
+            className:
+              "pt-3 border-t border-border/80 flex flex-col gap-1",
+          },
+          el("span", {
+            className:
+              "text-[11px] uppercase tracking-[0.12em] text-muted",
+            text: journeySection.activeStagePrefix || "Chặng đang xem",
+          }),
+          activeStageTitle,
+        )
       : null,
   );
 
@@ -84,7 +168,7 @@ export function renderJourney() {
 
   const trackBg = el("div", {
     className:
-      "absolute left-[11px] w-[2px] rounded-full bg-dusty-rose/45 pointer-events-none",
+      "absolute left-[11px] w-[2px] rounded-full bg-dusty-rose/55 pointer-events-none",
     attrs: { "aria-hidden": "true" },
   });
 
@@ -102,22 +186,29 @@ export function renderJourney() {
       (entry) => typeof entry === "string" && entry.trim(),
     );
 
-    const itemImage = isSafeUrl(item.image)
+    const imgNode = isSafeUrl(item.image)
+      ? el("img", {
+          className: "w-full h-full object-cover object-center",
+          attrs: {
+            src: item.image,
+            alt: item.imageAlt || item.title,
+            loading: "lazy",
+            decoding: "async",
+          },
+        })
+      : null;
+
+    if (imgNode && item.imageFilter) {
+      imgNode.style.filter = item.imageFilter;
+    }
+
+    const itemImage = imgNode
       ? el(
           "div",
           {
-            className:
-              "max-h-[360px] rounded-xl overflow-hidden border border-border bg-ivory flex items-center justify-center",
+            className: "journey-step__media aspect-[16/10]",
           },
-          el("img", {
-            className: "w-full h-auto max-h-[360px] object-cover object-center",
-            attrs: {
-              src: item.image,
-              alt: item.imageAlt || item.title,
-              loading: "lazy",
-              decoding: "async",
-            },
-          }),
+          imgNode,
         )
       : null;
 
@@ -129,7 +220,10 @@ export function renderJourney() {
 
     const card = el(
       "article",
-      { className: "journey-step__card journal-card p-5 sm:p-6 space-y-3" },
+      {
+        className:
+          "journey-step__card journal-card journey-card-elevated p-5 sm:p-6 space-y-3.5",
+      },
       item.period
         ? el("span", {
             className: "journal-badge",
@@ -172,7 +266,7 @@ export function renderJourney() {
 
     const li = el(
       "li",
-      { className: "journey-step relative pl-9 sm:pl-11 pb-10 sm:pb-14 last:pb-0" },
+      { className: "journey-step relative pl-9 sm:pl-11 pb-10 sm:pb-16 last:pb-0" },
       dot,
       card,
     );
@@ -195,10 +289,11 @@ export function renderJourney() {
     timelineList,
   );
 
-  section.appendChild(
+  section.append(
+    backdrop,
     el(
       "div",
-      { className: "journal-container" },
+      { className: "journal-container relative z-10" },
       el(
         "div",
         {
@@ -212,6 +307,22 @@ export function renderJourney() {
   );
 
   if (stepRefs.length === 0) return;
+
+  let currentActiveStage = 0;
+
+  const syncStageBackdrop = (nextStage) => {
+    if (nextStage === currentActiveStage) return;
+    currentActiveStage = nextStage;
+
+    backdropSlides.forEach((slide, idx) => {
+      slide.classList.toggle("is-active", idx === nextStage);
+    });
+
+    const total = journeyItems.length;
+    const pad = (n) => String(n).padStart(2, "0");
+    activeStageCount.textContent = `${pad(nextStage + 1)} / ${pad(total)}`;
+    activeStageTitle.textContent = journeyItems[nextStage]?.period || "";
+  };
 
   const updateTimelineThread = () => {
     const firstDot = stepRefs[0].dot;
@@ -232,6 +343,7 @@ export function renderJourney() {
     if (prefersReducedMotion()) {
       threadActive.style.transform = "scaleY(1)";
       stepRefs.forEach(({ li }) => li.classList.add("is-step-visible"));
+      syncStageBackdrop(0);
       return;
     }
 
@@ -242,12 +354,18 @@ export function renderJourney() {
 
     threadActive.style.transform = `scaleY(${progress.toFixed(4)})`;
 
-    for (const step of stepRefs) {
+    let highestReached = 0;
+    stepRefs.forEach((step, idx) => {
       const dotRect = step.dot.getBoundingClientRect();
       const dotCenter = dotRect.top + dotRect.height / 2;
       const reached = dotCenter <= needleY + 8;
       step.li.classList.toggle("is-step-visible", reached);
-    }
+      if (reached) {
+        highestReached = idx;
+      }
+    });
+
+    syncStageBackdrop(highestReached);
   };
 
   let ticking = false;
