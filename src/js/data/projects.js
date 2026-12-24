@@ -1,6 +1,17 @@
+import prj2Img1 from "../../assets/project/prj2/anh1.png";
+import prj2Img2 from "../../assets/project/prj2/anh2.png";
+import prj2Img3 from "../../assets/project/prj2/anh3.png";
+import prj3Img1 from "../../assets/project/prj3/anh1.png";
+import prj3Img2 from "../../assets/project/prj3/anh2.png";
+import prj5Img1 from "../../assets/project/prj5/anh1.png";
+import prj5Img2 from "../../assets/project/prj5/anh2.png";
+import prj6Img1 from "../../assets/project/prj6/anh1.png";
+import prj7Img1 from "../../assets/project/prj7/anh1.png";
+import prj7Img2 from "../../assets/project/prj7/anh2.png";
+
 /**
  * Dữ liệu phần Academic Projects (#projects) — danh sách bài tập thành phần.
- * Bổ sung ảnh từng bài bằng cách import ảnh ở đầu file rồi gắn vào trường image.
+ * Bổ sung ảnh từng bài bằng cách import ảnh ở đầu file rồi gắn vào trường image / images.
  */
 export const projectsSection = {
   eyebrow: "Projects",
@@ -35,6 +46,15 @@ export const projectsSection = {
     externalResourceLabel: "Mở tài liệu đính kèm",
     prevLabel: "Bài trước",
     nextLabel: "Bài tiếp theo",
+    prevImageLabel: "Ảnh trước",
+    nextImageLabel: "Ảnh tiếp theo",
+    zoomOpenLabel: "Phóng to để xem chi tiết",
+    zoomInLabel: "Phóng to",
+    zoomOutLabel: "Thu nhỏ",
+    zoomResetLabel: "Khôi phục kích thước 100%",
+    closeZoomLabel: "Đóng xem ảnh",
+    photoCountSuffix: "ảnh",
+    singleImageLabel: "Ảnh minh chứng",
     pendingImageNote: "Ảnh minh họa và minh chứng của bài tập sẽ được bổ sung sau.",
   },
 };
@@ -83,7 +103,24 @@ export const projects = [
     category: "Bài tập 2",
     description:
       "Tìm kiếm, sàng lọc và đối chiếu thông tin trên 4 nhóm nguồn học thuật và nguồn mở với các toán tử truy vấn nâng cao.",
-    image: "",
+    image: prj2Img1,
+    images: [
+      {
+        src: prj2Img1,
+        alt: "Minh họa Bài tập 2 - Giao diện thiết kế biểu mẫu Đăng ký thành viên CLB học Luật",
+        caption: "Giao diện thiết kế biểu mẫu thu thập dữ liệu trên Google Forms",
+      },
+      {
+        src: prj2Img2,
+        alt: "Minh họa Bài tập 2 - Chế độ xem trước biểu mẫu Đăng ký thành viên CLB học Luật",
+        caption: "Chế độ xem trước và kiểm tra nhập liệu biểu mẫu",
+      },
+      {
+        src: prj2Img3,
+        alt: "Minh họa Bài tập 2 - Tab Câu trả lời và liên kết Trang tính trên Google Forms",
+        caption: "Quản lý câu trả lời và liên kết dữ liệu sang Trang tính",
+      },
+    ],
     imageAlt: "Minh họa Bài tập 2 - Khai thác dữ liệu và thông tin",
     status: "completed",
     detailUrl: "",
@@ -138,7 +175,19 @@ export const projects = [
     category: "Bài tập 3",
     description:
       "Thử nghiệm quy trình 3 cấp độ Prompt (cơ bản, cải tiến, nâng cao) trên 3 tác vụ học tập cốt lõi và so sánh chất lượng đầu ra từ AI.",
-    image: "",
+    image: prj3Img1,
+    images: [
+      {
+        src: prj3Img1,
+        alt: "Minh họa Bài tập 3 - Thử nghiệm prompt cấu trúc chi tiết trên ChatGPT",
+        caption: "Prompt chi tiết 5 yêu cầu trên ChatGPT kèm kết quả đầu ra có cấu trúc",
+      },
+      {
+        src: prj3Img2,
+        alt: "Minh họa Bài tập 3 - Nhập prompt tạo bố cục trực quan trên DreaminaAI",
+        caption: "Thực hành nhập prompt gợi ý bố cục trên công cụ AI Dreamina",
+      },
+    ],
     imageAlt: "Minh họa Bài tập 3 - Tổng quan về trí tuệ nhân tạo",
     status: "completed",
     detailUrl: "",
@@ -396,7 +445,19 @@ export const projects = [
     category: "Bài tập 5",
     description:
       "Kết hợp đa công cụ AI (Gemini, ChatGPT, DALL-E 3, Canva AI) sản xuất Infographic \"Văn hóa ứng xử & Trách nhiệm của sinh viên trong môi trường số\".",
-    image: "",
+    image: prj5Img1,
+    images: [
+      {
+        src: prj5Img1,
+        alt: "Minh họa Bài tập 5 - Sản phẩm ảnh minh họa công dân số tạo bằng AI trên OpenArt",
+        caption: "Ảnh minh họa chủ đề công dân số trách nhiệm tạo bằng AI",
+      },
+      {
+        src: prj5Img2,
+        alt: "Minh họa Bài tập 5 - Giao diện thiết lập prompt tạo ảnh AI trên OpenArt",
+        caption: "Thiết lập câu lệnh (prompt) và thông số tạo ảnh trên OpenArt",
+      },
+    ],
     imageAlt: "Minh họa Bài tập 5 - Sáng tạo nội dung số",
     status: "completed",
     detailUrl: "",
@@ -508,7 +569,14 @@ export const projects = [
     category: "Bài tập 6",
     description:
       "Tổng hợp 4 trụ cột chính sách sử dụng AI tại đại học Việt Nam, thực hành nhiệm vụ học thuật có trách nhiệm và phân tích ranh giới đạo đức.",
-    image: "",
+    image: prj6Img1,
+    images: [
+      {
+        src: prj6Img1,
+        alt: "Minh họa Bài tập 6 - Văn hóa ứng xử và trách nhiệm của sinh viên trong môi trường số",
+        caption: "Nội dung chuẩn mực ứng xử, bảo vệ thông tin và tôn trọng bản quyền số",
+      },
+    ],
     imageAlt:
       "Minh họa Bài tập 6 - An toàn và liêm chính học thuật trong môi trường số",
     status: "completed",
@@ -599,7 +667,19 @@ export const projects = [
     category: "Bài tập 7",
     description:
       "Thiết kế và tự động hóa quy trình chào mừng thành viên CLB sinh viên (Google Forms → Gmail qua Zapier) kèm ánh xạ dữ liệu động và ý tưởng mở rộng.",
-    image: "",
+    image: prj7Img1,
+    images: [
+      {
+        src: prj7Img1,
+        alt: "Minh họa Bài tập 7 - Cấu hình gửi Gmail tự động từ Google Forms trên Zapier",
+        caption: "Cấu hình hành động Gmail Send Email và ánh xạ dữ liệu từ Google Forms",
+      },
+      {
+        src: prj7Img2,
+        alt: "Minh họa Bài tập 7 - Kiểm thử trigger Google Forms New Form Response trên Zapier",
+        caption: "Thiết lập và kiểm thử trigger New Form Response trên Zapier",
+      },
+    ],
     imageAlt: "Minh họa Bài tập 7 - AI trong lĩnh vực kinh tế và luật",
     status: "completed",
     detailUrl: "",

@@ -9,6 +9,7 @@ import {
   getHomePageUrl,
   getProjectPageUrl,
   renderDetailBlock,
+  renderProjectGallery,
 } from "./utils/project-detail.js";
 import { isScrolledPast, scrollToTop } from "./utils/scroll.js";
 
@@ -397,36 +398,9 @@ function initProjectPage() {
 
     const bodySections = el("div", { className: "space-y-6 pt-6" });
 
-    if (isSafeUrl(project.image)) {
-      bodySections.appendChild(
-        el(
-          "div",
-          {
-            className:
-              "max-h-[420px] rounded-2xl overflow-hidden border border-border bg-ivory flex items-center justify-center",
-          },
-          el("img", {
-            className: "w-full h-auto max-h-[420px] object-cover object-center",
-            attrs: {
-              src: project.image,
-              alt: project.imageAlt || project.title,
-              decoding: "async",
-            },
-          }),
-        ),
-      );
-    } else if (readerLabels.pendingImageNote) {
-      bodySections.appendChild(
-        el(
-          "div",
-          {
-            className:
-              "rounded-2xl border border-dashed border-dusty-rose bg-ivory/80 px-4 py-3.5 flex items-center gap-2.5 text-xs sm:text-sm text-muted",
-          },
-          createIcon("file-text", "w-4 h-4 text-rose shrink-0"),
-          el("span", { text: readerLabels.pendingImageNote }),
-        ),
-      );
+    const galleryNode = renderProjectGallery(project, readerLabels);
+    if (galleryNode) {
+      bodySections.appendChild(galleryNode);
     }
 
     if (isSafeUrl(project.detailUrl)) {

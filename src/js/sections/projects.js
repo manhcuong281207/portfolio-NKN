@@ -4,10 +4,10 @@ import {
   createIcon,
   createSectionHeading,
   el,
-  isSafeUrl,
 } from "../utils/dom.js";
 import {
   createStatusPill,
+  getProjectImages,
   getProjectPageUrl,
 } from "../utils/project-detail.js";
 import { prefersReducedMotion } from "../utils/scroll.js";
@@ -99,6 +99,7 @@ export function renderProjects() {
 
   const statusLabels = projectsSection.statusLabels || {};
   const sliderLabels = projectsSection.mobileControls || {};
+  const readerLabels = projectsSection.reader || {};
   let startIndex = 0;
   let suppressCardClickUntil = 0;
 
@@ -107,27 +108,36 @@ export function renderProjects() {
     const evidenceList = (project.evidence || []).filter(
       (entry) => typeof entry === "string" && entry.trim(),
     );
+    const projectImages = getProjectImages(project);
+    const coverImage = projectImages[0];
     const detailHref = getProjectPageUrl(project.id);
 
     const statusBadge = createStatusPill(isCompleted, statusLabels);
 
-    const mediaPreview = isSafeUrl(project.image)
+    const mediaPreview = coverImage
       ? el(
           "div",
           {
             className:
-              "h-[176px] sm:h-[190px] w-full shrink-0 rounded-xl overflow-hidden border border-border bg-ivory",
+              "relative h-[176px] sm:h-[190px] w-full shrink-0 rounded-xl overflow-hidden border border-border bg-ivory",
           },
           el("img", {
             className: "w-full h-full object-cover object-center",
             attrs: {
-              src: project.image,
-              alt: project.imageAlt || project.title,
+              src: coverImage.src,
+              alt: coverImage.alt,
               loading: "lazy",
               decoding: "async",
               draggable: "false",
             },
           }),
+          projectImages.length > 1
+            ? el("span", {
+                className:
+                  "absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-white/92 border border-dusty-rose/80 text-[11px] font-semibold text-burgundy shadow-xs",
+                text: `${projectImages.length} ${readerLabels.photoCountSuffix || "ảnh"}`,
+              })
+            : null,
         )
       : el(
           "div",

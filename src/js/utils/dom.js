@@ -50,6 +50,19 @@ const ICON_PATHS = {
   "arrow-down": ["M12 5v14", "m19 12-7 7-7-7"],
   "arrow-left": ["m12 19-7-7 7-7", "M19 12H5"],
   "arrow-right": ["M5 12h14", "m12 5 7 7-7 7"],
+  "chevron-left": ["m15 18-6-6 6-6"],
+  "chevron-right": ["m9 18 6-6-6-6"],
+  "zoom-in": [
+    "M11 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16Z",
+    "m21 21-4.3-4.3",
+    "M11 8v6",
+    "M8 11h6",
+  ],
+  "zoom-out": [
+    "M11 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16Z",
+    "m21 21-4.3-4.3",
+    "M8 11h6",
+  ],
   "external-link": [
     "M15 3h6v6",
     "M10 14 21 3",
@@ -162,7 +175,13 @@ export function isSafeUrl(url) {
   if (typeof url !== "string") return false;
   const trimmed = url.trim();
   if (!trimmed) return false;
-  if (trimmed.startsWith("#") || trimmed.startsWith("/")) return true;
+  if (
+    trimmed.startsWith("#") ||
+    trimmed.startsWith("/") ||
+    trimmed.startsWith("data:image/")
+  ) {
+    return true;
+  }
 
   try {
     const parsed = new URL(trimmed, window.location.origin);
