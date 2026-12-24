@@ -7,29 +7,24 @@
       transform 420ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
   }
 
-  /* Kiểu 1: Rise (nổi nhẹ từ dưới lên) */
-  .js-motion section[data-reveal-style="rise"]:not(.is-visible) [data-reveal] {
-    transform: translate3d(0, 28px, 0) scale(0.975);
-  }
-
-  /* Kiểu 2: Pop (bung nhẹ kèm scale nổi bật) */
-  .js-motion section[data-reveal-style="pop"]:not(.is-visible) [data-reveal] {
-    transform: translate3d(0, 18px, 0) scale(0.92);
-  }
-
-  /* Kiểu 3: Zoom-Rise (trồi lên kết hợp thu phóng editorial) */
-  .js-motion section[data-reveal-style="zoom-rise"]:not(.is-visible) [data-reveal] {
-    transform: translate3d(0, 32px, 0) scale(0.94);
-  }
-
-  /* Kiểu 4 & 5: Slide ngang trên desktop (mobile lướt dọc gọn gàng) */
-  .js-motion section[data-reveal-style="slide-left"]:not(.is-visible) [data-reveal],
-  .js-motion section[data-reveal-style="slide-right"]:not(.is-visible) [data-reveal],
-  .js-motion section[data-reveal-style="split"]:not(.is-visible) [data-reveal] {
-    transform: translate3d(0, 24px, 0);
+  /* Kiểu 1–5 trên mobile: gọn nhẹ (translateY 16px, ít tải GPU) */
+  .js-motion section[data-reveal-style]:not(.is-visible) [data-reveal] {
+    transform: translate3d(0, 16px, 0);
   }
 
   @media (min-width: 1024px) {
+    .js-motion section[data-reveal-style="rise"]:not(.is-visible) [data-reveal] {
+      transform: translate3d(0, 28px, 0) scale(0.975);
+    }
+
+    .js-motion section[data-reveal-style="pop"]:not(.is-visible) [data-reveal] {
+      transform: translate3d(0, 18px, 0) scale(0.92);
+    }
+
+    .js-motion section[data-reveal-style="zoom-rise"]:not(.is-visible) [data-reveal] {
+      transform: translate3d(0, 32px, 0) scale(0.94);
+    }
+
     .js-motion section[data-reveal-style="slide-left"]:not(.is-visible) [data-reveal] {
       transform: translate3d(-34px, 0, 0);
     }
@@ -75,36 +70,45 @@
     transition-delay: 70ms;
   }
 
-  /* Hiệu ứng đường chỉ chạy & xuất hiện từng giai đoạn ở My Journey */
+  /* Hiệu ứng đường chỉ chạy & nối nhánh vào từng giai đoạn ở My Journey */
   .js-motion .journey-step__dot {
     transition:
-      background-color 260ms ease,
-      border-color 260ms ease,
-      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 320ms ease;
+      background-color 240ms ease,
+      border-color 240ms ease,
+      transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .js-motion .journey-step.is-step-visible .journey-step__dot {
     background-color: var(--color-burgundy);
     border-color: var(--color-blush);
-    transform: scale(1.18);
+    transform: scale(1.16);
     box-shadow: 0 0 0 5px rgb(232 183 196 / 0.45);
+  }
+
+  .js-motion .journey-step__connector {
+    transform: scaleX(0);
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .js-motion .journey-step.is-step-visible .journey-step__connector {
+    transform: scaleX(1);
+    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1) 60ms;
   }
 
   .js-motion .journey-step__card {
     opacity: 0;
-    transform: translate3d(-22px, 16px, 0) scale(0.97);
+    transform: translate3d(-14px, 12px, 0);
     transition:
-      opacity 420ms cubic-bezier(0.4, 0, 0.2, 1),
-      transform 420ms cubic-bezier(0.4, 0, 0.2, 1);
+      opacity 320ms cubic-bezier(0.4, 0, 0.2, 1),
+      transform 320ms cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .js-motion .journey-step.is-step-visible .journey-step__card {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0);
     transition:
-      opacity 580ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 580ms cubic-bezier(0.22, 1, 0.36, 1);
+      opacity 440ms cubic-bezier(0.22, 1, 0.36, 1) 90ms,
+      transform 440ms cubic-bezier(0.22, 1, 0.36, 1) 90ms;
   }
 
   /* Màn hình chào mừng đầu trang (Intro splash ~0.7s: xuất hiện -> trượt lên -> mờ dần) */
@@ -211,20 +215,22 @@
     }
   }
 
-  .hero-aura--drift-a {
-    animation: hero-aura-drift-a 11s ease-in-out infinite;
-  }
+  @media (min-width: 768px) {
+    .hero-aura--drift-a {
+      animation: hero-aura-drift-a 11s ease-in-out infinite;
+    }
 
-  .hero-aura--drift-b {
-    animation: hero-aura-drift-b 14s ease-in-out infinite;
-  }
+    .hero-aura--drift-b {
+      animation: hero-aura-drift-b 14s ease-in-out infinite;
+    }
 
-  .hero-aura--drift-c {
-    animation: hero-aura-drift-c 13s ease-in-out infinite;
-  }
+    .hero-aura--drift-c {
+      animation: hero-aura-drift-c 13s ease-in-out infinite;
+    }
 
-  .hero-motif-float {
-    animation: hero-motif-float 6.5s ease-in-out infinite;
+    .hero-motif-float {
+      animation: hero-motif-float 6.5s ease-in-out infinite;
+    }
   }
 
   /* Hiệu ứng xuất hiện cho họa tiết đường chuyển giữa các section */
@@ -268,8 +274,7 @@
     transform: scaleY(1) !important;
   }
 
-  .journey-backdrop__slide {
-    transition: none;
-    transform: none;
+  .journey-step__connector {
+    transform: scaleX(1) !important;
   }
 }

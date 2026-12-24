@@ -10,68 +10,15 @@ import { prefersReducedMotion } from "../utils/scroll.js";
 
 /**
  * Render section My Journey (#journey):
- * - Desktop: Cụm tiêu đề bên phải đứng im (sticky), cụm timeline bên trái cuộn
- *   kèm đường chỉ chạy tới mốc nào mốc đó hiện ra.
- * - Nền toàn section chuyển đổi mượt mà theo ảnh của từng giai đoạn với lớp filter/scrim dịu
- *   giữ đồng bộ tông màu và bảo đảm độ tương phản chữ.
+ * - Desktop: Cụm tiêu đề bên phải đứng im (sticky) khi cuộn, cụm timeline bên trái cuộn
+ *   với thanh tiến trình chạy dọc nối trực tiếp vào từng thẻ giai đoạn để làm thẻ xuất hiện.
+ * - Mobile: Tiêu đề trước, timeline sau, tối ưu nhẹ mượt mà.
  */
 export function renderJourney() {
   const section = document.querySelector("#journey");
   if (!section) return;
 
   clearElement(section);
-
-  const backdropSlides = journeyItems.map((item, idx) => {
-    const hasImage = isSafeUrl(item.image);
-    const slideImg = hasImage
-      ? el("img", {
-          className: "journey-backdrop__img",
-          attrs: {
-            src: item.image,
-            alt: "",
-            loading: "lazy",
-            decoding: "async",
-          },
-        })
-      : null;
-
-    if (slideImg && item.imageFilter) {
-      slideImg.style.filter = `blur(2px) ${item.imageFilter}`;
-    }
-
-    const tintLayer = el("div", {
-      className: "journey-backdrop__tint",
-    });
-    tintLayer.style.background =
-      item.backdropTint ||
-      "linear-gradient(125deg, rgb(255 249 245 / 0.45) 0%, rgb(246 229 234 / 0.5) 100%)";
-
-    return el(
-      "div",
-      {
-        className:
-          idx === 0
-            ? "journey-backdrop__slide is-active"
-            : "journey-backdrop__slide",
-      },
-      slideImg,
-      tintLayer,
-    );
-  });
-
-  const backdrop = el(
-    "div",
-    {
-      className: "journey-backdrop",
-      attrs: { "aria-hidden": "true" },
-    },
-    el(
-      "div",
-      { className: "journey-backdrop__sticky" },
-      backdropSlides,
-      el("div", { className: "journey-backdrop__scrim" }),
-    ),
-  );
 
   const heading = createSectionHeading({
     eyebrow: journeySection.eyebrow,
@@ -114,7 +61,7 @@ export function renderJourney() {
   const overviewCard = el(
     "div",
     {
-      className: "journal-card journey-card-elevated p-6 space-y-4",
+      className: "journal-card p-6 space-y-4",
       dataset: { reveal: "" },
     },
     el(
@@ -142,12 +89,10 @@ export function renderJourney() {
       ? el(
           "div",
           {
-            className:
-              "pt-3 border-t border-border/80 flex flex-col gap-1",
+            className: "pt-3 border-t border-border/80 flex flex-col gap-1",
           },
           el("span", {
-            className:
-              "text-[11px] uppercase tracking-[0.12em] text-muted",
+            className: "text-[11px] uppercase tracking-[0.12em] text-muted",
             text: journeySection.activeStagePrefix || "Chặng đang xem",
           }),
           activeStageTitle,
@@ -168,7 +113,7 @@ export function renderJourney() {
 
   const trackBg = el("div", {
     className:
-      "absolute left-[11px] w-[2px] rounded-full bg-dusty-rose/55 pointer-events-none",
+      "absolute left-[11px] w-[2px] rounded-full bg-dusty-rose/45 pointer-events-none",
     attrs: { "aria-hidden": "true" },
   });
 
@@ -186,43 +131,40 @@ export function renderJourney() {
       (entry) => typeof entry === "string" && entry.trim(),
     );
 
-    const imgNode = isSafeUrl(item.image)
-      ? el("img", {
-          className: "w-full h-full object-cover object-center",
-          attrs: {
-            src: item.image,
-            alt: item.imageAlt || item.title,
-            loading: "lazy",
-            decoding: "async",
-          },
-        })
-      : null;
-
-    if (imgNode && item.imageFilter) {
-      imgNode.style.filter = item.imageFilter;
-    }
-
-    const itemImage = imgNode
+    const itemImage = isSafeUrl(item.image)
       ? el(
           "div",
           {
             className: "journey-step__media aspect-[16/10]",
           },
-          imgNode,
+          el("img", {
+            className: "w-full h-full object-cover object-center",
+            attrs: {
+              src: item.image,
+              alt: item.imageAlt || item.title,
+              loading: "lazy",
+              decoding: "async",
+            },
+          }),
         )
       : null;
 
     const dot = el("span", {
       className:
-        "journey-step__dot absolute left-0 top-1.5 w-6 h-6 rounded-full bg-blush border-2 border-burgundy/60 flex items-center justify-center z-10",
+        "journey-step__dot absolute left-0 top-6 w-6 h-6 rounded-full bg-blush border-2 border-burgundy/60 flex items-center justify-center z-10",
+      attrs: { "aria-hidden": "true" },
+    });
+
+    const connector = el("span", {
+      className:
+        "journey-step__connector absolute left-[24px] top-[35px] w-3 sm:w-5 h-[2px] origin-left rounded-full bg-gradient-to-r from-burgundy to-rose pointer-events-none",
       attrs: { "aria-hidden": "true" },
     });
 
     const card = el(
       "article",
       {
-        className:
-          "journey-step__card journal-card journey-card-elevated p-5 sm:p-6 space-y-3.5",
+        className: "journey-step__card journal-card p-5 sm:p-6 space-y-3.5",
       },
       item.period
         ? el("span", {
@@ -266,12 +208,16 @@ export function renderJourney() {
 
     const li = el(
       "li",
-      { className: "journey-step relative pl-9 sm:pl-11 pb-10 sm:pb-16 last:pb-0" },
+      {
+        className:
+          "journey-step relative pl-9 sm:pl-11 pb-10 sm:pb-14 last:pb-0",
+      },
       dot,
+      connector,
       card,
     );
 
-    stepRefs.push({ li, dot });
+    stepRefs.push({ li, dot, relativeOffset: 0 });
     return li;
   });
 
@@ -289,11 +235,10 @@ export function renderJourney() {
     timelineList,
   );
 
-  section.append(
-    backdrop,
+  section.appendChild(
     el(
       "div",
-      { className: "journal-container relative z-10" },
+      { className: "journal-container" },
       el(
         "div",
         {
@@ -308,15 +253,35 @@ export function renderJourney() {
 
   if (stepRefs.length === 0) return;
 
-  let currentActiveStage = 0;
+  let currentActiveStage = -1;
+  let trackStart = 0;
+  let trackLength = 0;
 
-  const syncStageBackdrop = (nextStage) => {
+  const measureGeometry = () => {
+    const olRect = timelineList.getBoundingClientRect();
+    const firstDot = stepRefs[0].dot;
+    const lastDot = stepRefs[stepRefs.length - 1].dot;
+    const firstRect = firstDot.getBoundingClientRect();
+    const lastRect = lastDot.getBoundingClientRect();
+
+    trackStart = firstRect.top - olRect.top + firstRect.height / 2;
+    const trackEnd = lastRect.top - olRect.top + lastRect.height / 2;
+    trackLength = Math.max(0, trackEnd - trackStart);
+
+    trackBg.style.top = `${trackStart}px`;
+    trackBg.style.height = `${trackLength}px`;
+    threadActive.style.top = `${trackStart}px`;
+    threadActive.style.height = `${trackLength}px`;
+
+    for (const step of stepRefs) {
+      const dotRect = step.dot.getBoundingClientRect();
+      step.relativeOffset = dotRect.top - olRect.top + dotRect.height / 2;
+    }
+  };
+
+  const syncStageIndicator = (nextStage) => {
     if (nextStage === currentActiveStage) return;
     currentActiveStage = nextStage;
-
-    backdropSlides.forEach((slide, idx) => {
-      slide.classList.toggle("is-active", idx === nextStage);
-    });
 
     const total = journeyItems.length;
     const pad = (n) => String(n).padStart(2, "0");
@@ -325,47 +290,37 @@ export function renderJourney() {
   };
 
   const updateTimelineThread = () => {
-    const firstDot = stepRefs[0].dot;
-    const lastDot = stepRefs[stepRefs.length - 1].dot;
-    const olRect = timelineList.getBoundingClientRect();
-    const firstRect = firstDot.getBoundingClientRect();
-    const lastRect = lastDot.getBoundingClientRect();
-
-    const trackStart = firstRect.top - olRect.top + firstRect.height / 2;
-    const trackEnd = lastRect.top - olRect.top + lastRect.height / 2;
-    const trackLength = Math.max(0, trackEnd - trackStart);
-
-    trackBg.style.top = `${trackStart}px`;
-    trackBg.style.height = `${trackLength}px`;
-    threadActive.style.top = `${trackStart}px`;
-    threadActive.style.height = `${trackLength}px`;
-
     if (prefersReducedMotion()) {
       threadActive.style.transform = "scaleY(1)";
       stepRefs.forEach(({ li }) => li.classList.add("is-step-visible"));
-      syncStageBackdrop(0);
+      syncStageIndicator(0);
       return;
     }
 
-    const needleY = window.innerHeight * 0.6;
-    const firstDotCenter = firstRect.top + firstRect.height / 2;
-    const drawnPx = Math.max(0, Math.min(trackLength, needleY - firstDotCenter));
+    const olRect = timelineList.getBoundingClientRect();
+    // Bỏ qua tính toán nếu danh sách đang nằm hoàn toàn ngoài vùng hiển thị
+    if (olRect.bottom < -120 || olRect.top > window.innerHeight + 120) {
+      return;
+    }
+
+    const needleY = window.innerHeight * 0.62;
+    const firstDotViewportY = olRect.top + trackStart;
+    const drawnPx = Math.max(0, Math.min(trackLength, needleY - firstDotViewportY));
     const progress = trackLength > 0 ? drawnPx / trackLength : 1;
 
     threadActive.style.transform = `scaleY(${progress.toFixed(4)})`;
 
     let highestReached = 0;
     stepRefs.forEach((step, idx) => {
-      const dotRect = step.dot.getBoundingClientRect();
-      const dotCenter = dotRect.top + dotRect.height / 2;
-      const reached = dotCenter <= needleY + 8;
+      const dotViewportY = olRect.top + step.relativeOffset;
+      const reached = dotViewportY <= needleY + 8;
       step.li.classList.toggle("is-step-visible", reached);
       if (reached) {
         highestReached = idx;
       }
     });
 
-    syncStageBackdrop(highestReached);
+    syncStageIndicator(highestReached);
   };
 
   let ticking = false;
@@ -379,7 +334,16 @@ export function renderJourney() {
     }
   };
 
+  measureGeometry();
   updateTimelineThread();
+
   window.addEventListener("scroll", scheduleUpdate, { passive: true });
-  window.addEventListener("resize", scheduleUpdate, { passive: true });
+  window.addEventListener(
+    "resize",
+    () => {
+      measureGeometry();
+      scheduleUpdate();
+    },
+    { passive: true },
+  );
 }

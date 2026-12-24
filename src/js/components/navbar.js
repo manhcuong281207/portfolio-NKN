@@ -12,7 +12,7 @@ export function renderNavbar() {
 
   clearElement(header);
   header.className =
-    "sticky top-0 z-40 border-b border-transparent bg-ivory/80 backdrop-blur-sm transition-all duration-200";
+    "sticky top-0 z-40 border-b border-transparent bg-ivory/95 transition-colors duration-200";
 
   const mobilePanelId = "mobile-nav-panel";
   let isMenuOpen = false;
@@ -159,8 +159,7 @@ export function renderNavbar() {
 
   const syncScrollAppearance = () => {
     const scrolled = isScrolledPast(16);
-    header.classList.toggle("bg-ivory/95", scrolled);
-    header.classList.toggle("backdrop-blur-md", scrolled);
+    header.classList.toggle("md:backdrop-blur-md", scrolled);
     header.classList.toggle("border-border", scrolled);
     header.classList.toggle("border-transparent", !scrolled);
     header.classList.toggle("shadow-[0_8px_24px_-20px_rgba(81,71,68,0.4)]", scrolled);

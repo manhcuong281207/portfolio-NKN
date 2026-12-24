@@ -758,53 +758,114 @@ export function renderProjects() {
     createIcon("arrow-right", "w-4 h-4"),
   );
 
-  const getMaxOffsetPx = () =>
-    Math.max(0, sliderTrack.scrollWidth - sliderViewport.clientWidth);
+  const getMaxScrollLeft = () =>
+    Math.max(0, sliderViewport.scrollWidth - sliderViewport.clientWidth);
 
-  const syncSliderUI = ({ instant = false } = {}) => {
+  let slideOffsets = [];
+  let maxScrollLeft = 0;
+  let scrollAnimId = 0;
+
+  const measureSlides = () => {
+    maxScrollLeft = getMaxScrollLeft();
+    slideOffsets = projectSlides.map((slide) =>
+      Math.min(slide.offsetLeft, maxScrollLeft),
+    );
+  };
+
+  const getNearestStartIndex = (scrollPos) => {
+    if (slideOffsets.length === 0) return 0;
     const { visibleCount } = getSliderMetrics();
     const maxStartIndex = Math.max(0, totalCount - visibleCount);
-    startIndex = Math.max(0, Math.min(maxStartIndex, startIndex));
+    let bestIdx = 0;
+    let bestDist = Infinity;
 
-    const maxOffset = getMaxOffsetPx();
-    const targetSlide = projectSlides[startIndex];
-    const desiredOffset = targetSlide
-      ? Math.min(targetSlide.offsetLeft, maxOffset)
-      : 0;
-
-    currentOffsetPx = desiredOffset;
-
-    if (instant || prefersReducedMotion()) {
-      sliderTrack.classList.add("is-instant");
-      sliderTrack.style.transform = `translate3d(-${desiredOffset}px, 0, 0)`;
-      // Force layout flush before removing instant class so future transitions animate cleanly
-      sliderTrack.getBoundingClientRect();
-      sliderTrack.classList.remove("is-instant");
-    } else {
-      sliderTrack.style.transform = `translate3d(-${desiredOffset}px, 0, 0)`;
+    for (let i = 0; i <= maxStartIndex; i += 1) {
+      const dist = Math.abs(slideOffsets[i] - scrollPos);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestIdx = i;
+      }
     }
+    return bestIdx;
+  };
 
-    const activeStart = startIndex;
-    const activeEnd = Math.min(totalCount - 1, startIndex + visibleCount - 1);
+  const syncSlideStates = (activeIdx) => {
+    const { visibleCount } = getSliderMetrics();
+    const maxStartIndex = Math.max(0, totalCount - visibleCount);
+    const clampedIdx = Math.max(0, Math.min(maxStartIndex, activeIdx));
+    startIndex = clampedIdx;
+
+    const activeStart = clampedIdx;
+    const activeEnd = Math.min(totalCount - 1, clampedIdx + visibleCount - 1);
 
     projectSlides.forEach((slide, idx) => {
       const isPeek = idx < activeStart || idx > activeEnd;
       slide.classList.toggle("is-peek", isPeek);
     });
 
-    prevBtn.disabled = startIndex <= 0;
-    nextBtn.disabled = startIndex >= maxStartIndex;
+    const currentScroll = sliderViewport.scrollLeft;
+    prevBtn.disabled = clampedIdx <= 0 && currentScroll <= 4;
+    nextBtn.disabled =
+      clampedIdx >= maxStartIndex || currentScroll >= maxScrollLeft - 4;
+  };
+
+  const cancelScrollAnimation = () => {
+    if (scrollAnimId) {
+      window.cancelAnimationFrame(scrollAnimId);
+      scrollAnimId = 0;
+      sliderViewport.classList.remove("is-animating");
+    }
+  };
+
+  const scrollToIndex = (targetIdx, { instant = false } = {}) => {
+    const { visibleCount } = getSliderMetrics();
+    const maxStartIndex = Math.max(0, totalCount - visibleCount);
+    const clampedIdx = Math.max(0, Math.min(maxStartIndex, targetIdx));
+    const targetLeft = slideOffsets[clampedIdx] ?? 0;
+
+    cancelScrollAnimation();
+    syncSlideStates(clampedIdx);
+
+    if (instant || prefersReducedMotion()) {
+      sliderViewport.scrollLeft = targetLeft;
+      return;
+    }
+
+    const startLeft = sliderViewport.scrollLeft;
+    const distance = targetLeft - startLeft;
+    if (Math.abs(distance) < 1) {
+      sliderViewport.scrollLeft = targetLeft;
+      return;
+    }
+
+    const duration = 440;
+    const startTime = performance.now();
+    sliderViewport.classList.add("is-animating");
+
+    const stepScroll = (now) => {
+      const elapsed = now - startTime;
+      const t = Math.min(1, elapsed / duration);
+      // Cubic ease-out mượt mà không giật cục
+      const eased = 1 - Math.pow(1 - t, 3);
+      sliderViewport.scrollLeft = startLeft + distance * eased;
+
+      if (t < 1) {
+        scrollAnimId = window.requestAnimationFrame(stepScroll);
+      } else {
+        scrollAnimId = 0;
+        sliderViewport.scrollLeft = targetLeft;
+        sliderViewport.classList.remove("is-animating");
+        syncSlideStates(clampedIdx);
+      }
+    };
+
+    scrollAnimId = window.requestAnimationFrame(stepScroll);
   };
 
   const slideBySteps = (deltaDirection) => {
-    const { visibleCount, stepCount } = getSliderMetrics();
-    const maxStartIndex = Math.max(0, totalCount - visibleCount);
-    const nextIndex = Math.max(
-      0,
-      Math.min(maxStartIndex, startIndex + deltaDirection * stepCount),
-    );
-    startIndex = nextIndex;
-    syncSliderUI();
+    const { stepCount } = getSliderMetrics();
+    const currentIdx = getNearestStartIndex(sliderViewport.scrollLeft);
+    scrollToIndex(currentIdx + deltaDirection * stepCount);
   };
 
   prevBtn.addEventListener("click", () => slideBySteps(-1));
@@ -820,106 +881,103 @@ export function renderProjects() {
     }
   });
 
-  // Hỗ trợ kéo ngang mượt mà bằng chuột & cảm ứng (không cướp thao tác cuộn dọc trên điện thoại)
-  let dragState = null;
+  // Cập nhật trạng thái mờ & nút khi người dùng vuốt tự nhiên trên điện thoại
+  let scrollTicking = false;
+  sliderViewport.addEventListener(
+    "scroll",
+    () => {
+      if (scrollAnimId) return;
+      if (!scrollTicking) {
+        scrollTicking = true;
+        window.requestAnimationFrame(() => {
+          syncSlideStates(getNearestStartIndex(sliderViewport.scrollLeft));
+          scrollTicking = false;
+        });
+      }
+    },
+    { passive: true },
+  );
+
+  // Kéo chuột mượt trên desktop (cảm ứng trên điện thoại dùng cuộn ngang native của trình duyệt)
+  let mouseDrag = null;
 
   sliderViewport.addEventListener("pointerdown", (event) => {
-    if (event.pointerType === "mouse" && event.button !== 0) return;
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
     if (event.target.closest("button")) return;
 
-    dragState = {
+    cancelScrollAnimation();
+    mouseDrag = {
       pointerId: event.pointerId,
       startX: event.clientX,
-      startY: event.clientY,
       startTime: performance.now(),
-      baseOffset: currentOffsetPx,
-      axisLocked: null,
+      baseScrollLeft: sliderViewport.scrollLeft,
+      moved: false,
       lastDx: 0,
-      captured: false,
     };
   });
 
   sliderViewport.addEventListener("pointermove", (event) => {
-    if (!dragState || event.pointerId !== dragState.pointerId) return;
+    if (!mouseDrag || event.pointerId !== mouseDrag.pointerId) return;
 
-    const dx = event.clientX - dragState.startX;
-    const dy = event.clientY - dragState.startY;
-
-    if (!dragState.axisLocked) {
-      if (Math.hypot(dx, dy) < 7) return;
-      if (Math.abs(dy) > Math.abs(dx)) {
-        // Người dùng đang cuộn dọc trang -> thả hẳn drag để cuộn dọc mượt
-        dragState = null;
-        return;
-      }
-      dragState.axisLocked = "x";
-      sliderTrack.classList.add("is-dragging");
+    const dx = event.clientX - mouseDrag.startX;
+    if (!mouseDrag.moved && Math.abs(dx) > 6) {
+      mouseDrag.moved = true;
+      sliderViewport.classList.add("is-dragging");
       try {
         sliderViewport.setPointerCapture(event.pointerId);
-        dragState.captured = true;
       } catch {
         // Ignore if pointer capture is unsupported
       }
     }
 
-    if (dragState.axisLocked !== "x") return;
-
-    dragState.lastDx = dx;
-    const maxOffset = getMaxOffsetPx();
-    let nextOffset = dragState.baseOffset - dx;
-
-    // Hiệu ứng đàn hồi nhẹ khi kéo vượt 2 đầu ray trượt
-    if (nextOffset < 0) {
-      nextOffset = nextOffset * 0.28;
-    } else if (nextOffset > maxOffset) {
-      nextOffset = maxOffset + (nextOffset - maxOffset) * 0.28;
-    }
-
-    sliderTrack.style.transform = `translate3d(${-nextOffset.toFixed(2)}px, 0, 0)`;
+    if (!mouseDrag.moved) return;
+    mouseDrag.lastDx = dx;
+    sliderViewport.scrollLeft = Math.max(
+      0,
+      Math.min(maxScrollLeft, mouseDrag.baseScrollLeft - dx),
+    );
   });
 
-  const endDrag = (event, canceled = false) => {
-    if (!dragState || event.pointerId !== dragState.pointerId) return;
+  const endMouseDrag = (event, canceled = false) => {
+    if (!mouseDrag || event.pointerId !== mouseDrag.pointerId) return;
 
-    const { axisLocked, lastDx, startTime, captured } = dragState;
-    dragState = null;
-    sliderTrack.classList.remove("is-dragging");
+    const { moved, lastDx, startTime, baseScrollLeft } = mouseDrag;
+    mouseDrag = null;
+    sliderViewport.classList.remove("is-dragging");
 
-    if (captured) {
-      try {
-        if (sliderViewport.hasPointerCapture(event.pointerId)) {
-          sliderViewport.releasePointerCapture(event.pointerId);
-        }
-      } catch {
-        // Ignore release errors
+    try {
+      if (sliderViewport.hasPointerCapture(event.pointerId)) {
+        sliderViewport.releasePointerCapture(event.pointerId);
       }
+    } catch {
+      // Ignore release errors
     }
 
-    if (axisLocked !== "x") return;
+    if (!moved) return;
 
-    suppressCardClickUntil = performance.now() + 140;
+    suppressCardClickUntil = performance.now() + 150;
 
     if (canceled) {
-      syncSliderUI();
+      scrollToIndex(getNearestStartIndex(baseScrollLeft));
       return;
     }
 
     const elapsed = Math.max(1, performance.now() - startTime);
     const velocity = lastDx / elapsed;
-    const shouldAdvance = lastDx <= -48 || velocity <= -0.35;
-    const shouldRewind = lastDx >= 48 || velocity >= 0.35;
+    const baseIdx = getNearestStartIndex(baseScrollLeft);
+    const { stepCount } = getSliderMetrics();
 
-    if (shouldAdvance) {
-      slideBySteps(1);
-    } else if (shouldRewind) {
-      slideBySteps(-1);
+    if (lastDx <= -48 || velocity <= -0.35) {
+      scrollToIndex(baseIdx + stepCount);
+    } else if (lastDx >= 48 || velocity >= 0.35) {
+      scrollToIndex(baseIdx - stepCount);
     } else {
-      syncSliderUI();
+      scrollToIndex(baseIdx);
     }
   };
 
-  sliderViewport.addEventListener("pointerup", (event) => endDrag(event, false));
-  sliderViewport.addEventListener("pointercancel", (event) => endDrag(event, true));
+  sliderViewport.addEventListener("pointerup", (event) => endMouseDrag(event, false));
+  sliderViewport.addEventListener("pointercancel", (event) => endMouseDrag(event, true));
 
   const controlsBar = el(
     "div",
@@ -951,7 +1009,8 @@ export function renderProjects() {
   );
 
   window.requestAnimationFrame(() => {
-    syncSliderUI({ instant: true });
+    measureSlides();
+    scrollToIndex(startIndex, { instant: true });
   });
 
   let resizeTimer = null;
@@ -960,7 +1019,8 @@ export function renderProjects() {
     () => {
       window.clearTimeout(resizeTimer);
       resizeTimer = window.setTimeout(() => {
-        syncSliderUI({ instant: true });
+        measureSlides();
+        scrollToIndex(startIndex, { instant: true });
       }, 80);
     },
     { passive: true },
@@ -973,7 +1033,10 @@ export function renderProjects() {
     if (matchedIndex >= 0) {
       const { visibleCount } = getSliderMetrics();
       startIndex = Math.max(0, Math.min(matchedIndex, totalCount - visibleCount));
-      window.requestAnimationFrame(() => syncSliderUI({ instant: true }));
+      window.requestAnimationFrame(() => {
+        measureSlides();
+        scrollToIndex(startIndex, { instant: true });
+      });
       openProjectDetail(matchedIndex);
     }
   }

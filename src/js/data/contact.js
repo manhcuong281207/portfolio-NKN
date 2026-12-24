@@ -22,7 +22,7 @@ export const contactSection = {
 };
 
 export const contactInfo = {
-  email: "khanhninh.k70a2@ul-vnu.edu.vn",
+  email: "25061407@vnu.edu.vn",
   phone: "",
   address: "Hà Nội, Việt Nam",
   socialLinks: [

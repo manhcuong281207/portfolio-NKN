@@ -354,7 +354,11 @@ function createHeroBackdrop(heroSectionEl) {
     ...motifItems.map((item) => item.node),
   );
 
-  if (prefersReducedMotion()) {
+  const supportsFineHover =
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  if (prefersReducedMotion() || !supportsFineHover) {
     return backdrop;
   }
 
